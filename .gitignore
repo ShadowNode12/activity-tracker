@@ -38,3 +38,10 @@ build/
 bin/
 output.txt
 
+# Backend
+backend/target/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
