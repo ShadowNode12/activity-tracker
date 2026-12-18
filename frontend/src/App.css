@@ -2,7 +2,7 @@
 .app-layout {
   display: flex;
   min-height: 100vh;
-  background-color: #f5f6fa;
+  background: var(--color-background);
 }
 
 .main-content {
@@ -15,16 +15,16 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 40px;
+  margin-bottom: 35px;
 }
 
 .dashboard-header h1 {
   font-size: 28px;
-  color: #172033;
+  color: var(--color-text);
 }
 
 .dashboard-header p {
-  color: #8993a7;
+  color: var(--color-secondary);
   margin-top: 6px;
   font-size: 14px;
 }
@@ -39,7 +39,7 @@
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  background-color: #6366f1;
+  background: var(--color-primary);
   color: white;
   display: flex;
   justify-content: center;
@@ -48,51 +48,34 @@
 }
 
 .user-profile h4 {
-  color: #172033;
+  color: var(--color-text);
   font-size: 14px;
 }
 
 .user-profile span {
-  color: #8993a7;
+  color: var(--color-secondary);
   font-size: 12px;
 }
 
 .welcome-section {
-  background: white;
+  background: var(--color-card);
   padding: 30px;
   border-radius: 14px;
-  border: 1px solid #eceef3;
+  border: 1px solid var(--color-border);
 }
 
 .welcome-section h2 {
-  color: #172033;
+  color: var(--color-text);
   font-size: 22px;
   margin-bottom: 10px;
 }
 
 .welcome-section p {
-  color: #8993a7;
+  color: var(--color-secondary);
   font-size: 14px;
 }
 
 @media (max-width: 768px) {
-  .sidebar {
-    width: 75px;
-    padding: 20px 10px;
-  }
-
-  .sidebar-brand h2,
-  .menu-heading,
-  .menu-item span {
-    display: none;
-  }
-
-  .sidebar-brand,
-  .menu-item {
-    justify-content: center;
-    padding: 12px 5px;
-  }
-
   .main-content {
     padding: 25px 16px;
   }

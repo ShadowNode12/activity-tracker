@@ -1,4 +1,19 @@
 
+:root {
+  font-family: Inter, Arial, sans-serif;
+  color: #292D2A;
+  background: #F7F5F0;
+
+  --color-background: #F7F5F0;
+  --color-sidebar: #EEEAE1;
+  --color-card: #FFFFFF;
+  --color-primary: #879B83;
+  --color-secondary: #85877F;
+  --color-terracotta: #C58C70;
+  --color-border: #E9E5DC;
+  --color-text: #292D2A;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -6,8 +21,10 @@
 }
 
 body {
-  font-family: Arial, Helvetica, sans-serif;
-  background-color: #f5f6fa;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--color-background);
+  color: var(--color-text);
 }
 
 button,

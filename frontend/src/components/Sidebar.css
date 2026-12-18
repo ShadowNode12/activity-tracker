@@ -2,12 +2,13 @@
 .sidebar {
   width: 250px;
   min-height: 100vh;
-  background-color: #172033;
-  color: #ffffff;
+  background-color: #EEEAE1;
+  color: #292D2A;
   padding: 28px 18px;
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
+  border-right: 1px solid #E9E5DC;
 }
 
 .sidebar-brand {
@@ -22,10 +23,12 @@
   font-size: 21px;
   font-weight: 700;
   letter-spacing: -0.5px;
+  color: #292D2A;
 }
 
 .brand-icon {
-  background-color: #6366f1;
+  background-color: #879B83;
+  color: #ffffff;
   width: 38px;
   height: 38px;
   border-radius: 11px;
@@ -35,7 +38,7 @@
 }
 
 .menu-heading {
-  color: #8993a7;
+  color: #85877F;
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 1.2px;
@@ -55,20 +58,21 @@
   gap: 13px;
   padding: 13px 12px;
   border-radius: 9px;
-  color: #aeb8ca;
+  color: #686D65;
   font-size: 14px;
   cursor: pointer;
   transition: 0.2s ease;
 }
 
 .menu-item:hover {
-  background-color: #26334b;
-  color: #ffffff;
+  background-color: #E3DFD5;
+  color: #292D2A;
 }
 
 .menu-item.active {
-  background-color: #6366f1;
-  color: #ffffff;
+  background-color: #DCE5D8;
+  color: #536B50;
+  font-weight: 600;
 }
 
 .sidebar-bottom {

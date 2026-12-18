@@ -7,8 +7,8 @@
 }
 
 .overview-card {
-  background: #ffffff;
-  border: 1px solid #eceef3;
+  background: #FFFFFF;
+  border: 1px solid #E9E5DC;
   border-radius: 14px;
   padding: 23px;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -16,7 +16,7 @@
 
 .overview-card:hover {
   transform: translateY(-3px);
-  box-shadow: 0 8px 24px rgba(23, 32, 51, 0.06);
+  box-shadow: 0 8px 24px rgba(41, 45, 42, 0.07);
 }
 
 .overview-icon {
@@ -30,39 +30,39 @@
 }
 
 .overview-icon.purple {
-  background: #eeebff;
-  color: #6366f1;
+  background: #E8EDE5;
+  color: #71866D;
 }
 
 .overview-icon.green {
-  background: #e5f8ed;
-  color: #16a36a;
+  background: #E5EBDF;
+  color: #687F60;
 }
 
 .overview-icon.orange {
-  background: #fff1df;
-  color: #e99528;
+  background: #F5E9DF;
+  color: #B47D5E;
 }
 
 .overview-icon.blue {
-  background: #e5f2ff;
-  color: #3985dc;
+  background: #EEEAE1;
+  color: #8A806D;
 }
 
 .overview-title {
-  color: #8993a7;
+  color: #85877F;
   font-size: 13px;
   margin-bottom: 9px;
 }
 
 .overview-value {
-  color: #172033;
+  color: #292D2A;
   font-size: 28px;
   margin-bottom: 7px;
 }
 
 .overview-subtitle {
-  color: #a0a8b7;
+  color: #96968D;
   font-size: 12px;
 }
 
