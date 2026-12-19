@@ -84,26 +84,32 @@ The project focuses on practical full-stack development, secure backend architec
 
 ### Frontend — In Progress
 
-The React frontend is being developed with a focus on a clean, minimal, and distraction-free productivity experience.
+The React frontend uses a warm, minimal dashboard theme and React Router for client-side navigation.
 
-#### Dashboard UI
+#### Implemented UI
 
-- Initial dashboard layout.
-- Sidebar navigation.
-- Overview cards for productivity information.
-- Warm, neutral visual theme using cream, beige, and sage-green tones.
-- Reusable React component structure.
+- Shared application shell with sidebar navigation and responsive layouts.
+- Dashboard with task counts, completion rate, streak, and today's tasks.
+- My Tasks page with create, edit, complete, delete, and pagination controls.
+- Analytics page showing progress metrics supported by the backend.
+- Calendar, AI Coach, and Settings routes are present as page scaffolds.
+- Task UI fields match the backend contract: `id`, `date`, `taskDescription`, and `completed`.
+- Task dates are limited to today or earlier, and descriptions are limited to 500 characters to match backend validation.
 
-#### Planned Frontend Features
+#### Frontend Data Status
 
-- Daily task creation and management.
-- Task completion and progress visualization.
-- User signup and login screens.
-- Integration with backend authentication and JWT.
-- Progress analytics dashboard.
-- Daily motivational quote display.
-- AI Productivity Coach interface.
-- Responsive layouts for different screen sizes.
+- Task and progress screens currently use shared in-memory demo data; changes reset when the page is refreshed.
+- The frontend is not yet connected to the Spring Boot API. Authentication, API requests, and live database data are future work.
+- The backend does not currently store task categories, tags, priorities, or future due dates, so the frontend does not depend on those fields.
+
+#### Planned Frontend Work
+
+- Build the Calendar page using task dates supported by the backend.
+- Complete the AI Coach and Settings pages.
+- Add signup and login screens.
+- Integrate the frontend with backend authentication and REST APIs.
+- Replace demo data with API responses and handle loading and error states.
+- Add end-to-end frontend/backend integration coverage.
 
 ---
 
@@ -199,7 +205,12 @@ activity-tracker/
 ├── frontend/
 │   ├── src/
 │   │   ├── components/
+│   │   ├── context/
+│   │   ├── data/
+│   │   ├── pages/
+│   │   ├── utils/
 │   │   ├── App.jsx
+│   │   ├── AppRoutes.jsx
 │   │   ├── App.css
 │   │   └── index.css
 │   ├── package.json
@@ -230,6 +241,25 @@ http://localhost:8080
 | GET    | `/api/progress`    | Retrieve productivity statistics        |
 | GET    | `/api/daily-quote` | Retrieve today's motivational quote     |
 | GET    | `/api/ai-coach`    | Generate AI productivity coaching       |
+
+### Task API Contract
+
+Task create and update requests use the same fields:
+
+```json
+{
+  "date": "2026-12-18",
+  "taskDescription": "Review project notes",
+  "completed": false
+}
+```
+
+- `date` is required and cannot be in the future.
+- `taskDescription` is required, cannot be blank, and is limited to 500 characters.
+- `completed` is a boolean; new tasks default to `false` in the frontend.
+- The authenticated user is assigned by the backend; clients should not send `userId`.
+- `GET /api/tasks` accepts `page` (default `0`) and `size` (default `10`, maximum `100`) and returns a paginated response ordered by task ID ascending.
+- Task responses contain `id`, `date`, `taskDescription`, and `completed`.
 
 Protected endpoints require a valid JWT in the Authorization header:
 
@@ -384,18 +414,18 @@ These results describe the previous backend verification checkpoint; they do not
 
 The backend implementation includes authentication, task management, progress analytics, daily quotes, AI coaching, AI quota enforcement, and automated testing.
 
-The frontend development has started, with the initial dashboard layout, sidebar navigation, and overview cards implemented.
+The frontend currently has routed Dashboard, My Tasks, and Analytics pages. Task actions use in-memory demo state aligned with the backend DTOs; API integration has not started.
 
 ### Upcoming Milestones
 
-- Complete the daily task management interface.
-- Build authentication screens and connect them to the backend.
-- Integrate React with Spring Boot APIs.
-- Connect task data and progress analytics to MySQL through the backend.
-- Add the AI Coach interface.
-- Implement responsive layouts.
+- Build the Calendar page using the existing task date field.
+- Complete the AI Coach and Settings pages.
+- Build signup and login screens.
+- Integrate the React frontend with Spring Boot REST APIs and JWT authentication.
+- Replace in-memory demo data with backend task and progress responses.
+- Add loading, validation, and API error states.
 - Add Swagger / OpenAPI documentation.
-- Perform end-to-end integration testing.
+- Perform end-to-end frontend/backend integration testing.
 - Deploy the application.
 
 ---
