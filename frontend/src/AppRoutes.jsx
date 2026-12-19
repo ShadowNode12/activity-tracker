@@ -1,5 +1,4 @@
 import {
-  BarChart3,
   CalendarDays,
   CircleHelp,
   Settings,
@@ -8,6 +7,7 @@ import {
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import App from "./App.jsx";
 import DashboardPage from "./pages/DashboardPage.jsx";
+import AnalyticsPage from "./pages/AnalyticsPage.jsx";
 import SectionPage from "./pages/SectionPage.jsx";
 import TasksPage from "./pages/TasksPage.jsx";
 import TaskProvider from "./context/TaskProvider.jsx";
@@ -20,14 +20,6 @@ const sectionPages = [
     title: "Calendar",
     description: "See your tasks and plans laid out over time.",
     nextStep: "We’ll shape a useful calendar view around your daily tasks.",
-  },
-  {
-    path: "analytics",
-    icon: BarChart3,
-    eyebrow: "YOUR PROGRESS",
-    title: "Analytics",
-    description: "Understand your consistency and celebrate progress.",
-    nextStep: "We’ll turn your completed tasks into clear progress insights.",
   },
   {
     path: "ai-coach",
@@ -55,6 +47,7 @@ function AppRoutes() {
           <Route element={<App />}>
             <Route index element={<DashboardPage />} />
             <Route path="tasks" element={<TasksPage />} />
+            <Route path="analytics" element={<AnalyticsPage />} />
             {sectionPages.map((page) => (
               <Route
                 key={page.path}
