@@ -1,33 +1,28 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
 
 :root {
-  font-family: Inter, Arial, sans-serif;
-  color: #292D2A;
-  background: #F7F5F0;
+  font-family: 'DM Sans', Arial, sans-serif;
+  color: #242522;
+  background: #f8f7f3;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
 
-  --color-background: #F7F5F0;
-  --color-sidebar: #EEEAE1;
-  --color-card: #FFFFFF;
-  --color-primary: #879B83;
-  --color-secondary: #85877F;
-  --color-terracotta: #C58C70;
-  --color-border: #E9E5DC;
-  --color-text: #292D2A;
+  --color-background: #f8f7f3;
+  --color-sidebar: #fff;
+  --color-card: #fff;
+  --color-primary: #758c70;
+  --color-secondary: #85847d;
+  --color-terracotta: #bc806b;
+  --color-border: #ece9e1;
+  --color-text: #242522;
+  --color-muted: #8c8b84;
+  --color-cream: #f0eadb;
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  min-width: 320px;
-  min-height: 100vh;
-  background: var(--color-background);
-  color: var(--color-text);
-}
-
-button,
-input {
-  font: inherit;
-}
+* { box-sizing: border-box; }
+html, body, #root { min-width: 320px; min-height: 100%; margin: 0; }
+body { min-height: 100vh; background: var(--color-background); color: var(--color-text); }
+button, input { font: inherit; }
+button { color: inherit; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid #81947a; outline-offset: 2px; }
+::selection { background: #dce6d7; }
