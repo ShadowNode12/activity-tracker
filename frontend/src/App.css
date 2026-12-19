@@ -39,12 +39,25 @@
 .board-heading { display: flex; align-items: end; justify-content: space-between; padding: 25px 0 15px; }
 .board-heading .eyebrow { margin-bottom: 4px; }
 .board-heading h2 { font: 700 20px 'Manrope', sans-serif; letter-spacing: -.4px; }
-.view-all { display: inline-flex; align-items: center; gap: 4px; padding: 5px 0; border: 0; background: transparent; color: #77766f; font-size: 11px; cursor: pointer; }
+.view-all { display: inline-flex; align-items: center; gap: 4px; padding: 5px 0; border: 0; background: transparent; color: #77766f; text-decoration: none; font-size: 11px; cursor: pointer; }
 .view-all:hover { color: #30322e; }
 .dashboard-footer { display: flex; align-items: center; justify-content: space-between; padding: 16px 1px 0; color: #898880; font-size: 10px; }
 .dashboard-footer > span, .dashboard-footer button { display: inline-flex; align-items: center; gap: 7px; }
 .online-dot { width: 6px; height: 6px; border-radius: 50%; background: #81977b; }
 .dashboard-footer button { border: 0; background: transparent; color: inherit; cursor: pointer; font-size: inherit; }
+.section-page { padding: 31px 0; }
+.section-page > .eyebrow { margin-bottom: 10px; }
+.section-page-title { display: flex; align-items: center; gap: 13px; }
+.section-page-icon, .section-welcome-mark { display: grid; place-items: center; flex: 0 0 46px; width: 46px; height: 46px; border: 1px solid #e4e1d7; border-radius: 12px; background: #f0eadb; color: #718368; }
+.section-page-title h1 { margin: 0 0 4px; font: 700 24px 'Manrope', sans-serif; letter-spacing: -.5px; }
+.section-page-title p { color: #85847d; font-size: 12px; }
+.section-welcome-card { max-width: 720px; display: flex; align-items: center; gap: 16px; margin-top: 29px; padding: 23px; border: 1px solid #eae7df; border-radius: 12px; background: #fff; box-shadow: 0 3px 12px #322f2508; }
+.section-welcome-mark { flex-basis: 42px; width: 42px; height: 42px; border-radius: 50%; background: #f5f3ed; }
+.section-welcome-card > div:nth-child(2) { flex: 1; }
+.section-welcome-card .eyebrow { margin-bottom: 7px; }
+.section-welcome-card h2 { margin-bottom: 6px; font: 700 16px 'Manrope', sans-serif; }
+.section-welcome-card p:last-child { color: #85847d; font-size: 11px; line-height: 1.6; }
+.section-welcome-arrow { color: #9a998f; }
 
 @media (min-width: 1450px) { .main-content { padding-left: 48px; padding-right: 48px; } .daily-overview { margin: 0 -48px; padding-left: 54px; padding-right: 54px; } }
 @media (max-width: 1050px) {
@@ -66,6 +79,9 @@
   .velocity-stat { padding-left: 5px; }
   .progress-stat { padding-left: 18px; }
   .board-heading { padding-top: 21px; }
+  .section-page { padding-top: 24px; }
+  .section-welcome-card { align-items: flex-start; gap: 11px; padding: 18px; }
+  .section-welcome-card h2 { font-size: 14px; }
 }
 @media (max-width: 450px) {
   .topbar-actions { gap: 9px; }

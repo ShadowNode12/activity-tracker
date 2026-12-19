@@ -1,4 +1,3 @@
-import { useState } from "react";
 import {
   BarChart3,
   CalendarDays,
@@ -14,40 +13,39 @@ import {
   Settings,
   Sparkles,
 } from "lucide-react";
+import { Link, NavLink } from "react-router-dom";
 import "./Sidebar.css";
 
 const primaryItems = [
-  { name: "Dashboard", icon: LayoutDashboard },
-  { name: "My Tasks", icon: CheckSquare, badge: "3" },
-  { name: "Calendar", icon: CalendarDays },
-  { name: "Analytics", icon: BarChart3 },
-  { name: "AI Coach", icon: Sparkles },
+  { name: "Dashboard", path: "/", icon: LayoutDashboard, end: true },
+  { name: "My Tasks", path: "/tasks", icon: CheckSquare, badge: "3" },
+  { name: "Calendar", path: "/calendar", icon: CalendarDays },
+  { name: "Analytics", path: "/analytics", icon: BarChart3 },
+  { name: "AI Coach", path: "/ai-coach", icon: Sparkles },
 ];
 
 function Sidebar() {
-  const [activeItem, setActiveItem] = useState("Dashboard");
-
   return (
     <aside className="sidebar">
-      <a className="sidebar-brand" href="#dashboard" aria-label="DailyTrack home">
+      <Link className="sidebar-brand" to="/" aria-label="DailyTrack home">
         <span className="brand-icon"><Check size={16} strokeWidth={3} /></span>
         <span>Daily<span>Track</span></span>
-      </a>
+      </Link>
 
       <div className="sidebar-scroll">
         <p className="menu-heading">WORKSPACE</p>
         <nav className="sidebar-menu" aria-label="Main navigation">
-          {primaryItems.map(({ name, icon: Icon, badge }) => (
-            <button
+          {primaryItems.map(({ name, path, icon: Icon, badge, end }) => (
+            <NavLink
               key={name}
-              className={`menu-item ${activeItem === name ? "active" : ""}`}
-              onClick={() => setActiveItem(name)}
-              type="button"
+              to={path}
+              end={end}
+              className={({ isActive }) => `menu-item ${isActive ? "active" : ""}`}
             >
               <Icon size={16} strokeWidth={1.8} />
               <span>{name}</span>
               {badge && <span className="menu-badge">{badge}</span>}
-            </button>
+            </NavLink>
           ))}
         </nav>
 
@@ -79,7 +77,7 @@ function Sidebar() {
       </div>
 
       <div className="sidebar-bottom">
-        <button className="menu-item" type="button"><Settings size={16} /><span>Settings</span></button>
+        <NavLink className={({ isActive }) => `menu-item ${isActive ? "active" : ""}`} to="/settings"><Settings size={16} /><span>Settings</span></NavLink>
         <button className="menu-item" type="button"><CircleHelp size={16} /><span>Help center</span></button>
         <div className="sidebar-profile"><span className="profile-avatar">A</span><span><strong>Amjad</strong><small>Personal space</small></span><ListTodo size={15} /></div>
       </div>
