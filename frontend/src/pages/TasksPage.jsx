@@ -1,0 +1,220 @@
+import { useMemo, useState } from "react";
+import { Check, ChevronLeft, ChevronRight, Plus, X } from "lucide-react";
+import { useSearchParams } from "react-router-dom";
+import TaskList from "../components/TaskList";
+import useTasks from "../context/useTasks";
+import { getTodayInAppTimezone } from "../utils/taskDates";
+import "./TasksPage.css";
+
+const PAGE_SIZE = 10;
+
+function emptyForm() {
+  return {
+    date: getTodayInAppTimezone(),
+    taskDescription: "",
+    completed: false,
+  };
+}
+
+function TasksPage() {
+  const { tasks, createTask, updateTask, deleteTask } = useTasks();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [currentPage, setCurrentPage] = useState(0);
+  const [editingTaskId, setEditingTaskId] = useState(null);
+  const [form, setForm] = useState(emptyForm);
+  const [formError, setFormError] = useState("");
+  const [isFormOpen, setIsFormOpen] = useState(searchParams.get("new") === "1");
+  const today = getTodayInAppTimezone();
+
+  const orderedTasks = useMemo(
+    () => [...tasks].sort((first, second) => first.id - second.id),
+    [tasks],
+  );
+  const totalPages = Math.ceil(orderedTasks.length / PAGE_SIZE);
+  const safePage = Math.min(currentPage, Math.max(totalPages - 1, 0));
+  const visibleTasks = orderedTasks.slice(safePage * PAGE_SIZE, (safePage + 1) * PAGE_SIZE);
+  const completedCount = tasks.filter((task) => task.completed).length;
+  const pendingCount = tasks.length - completedCount;
+
+  function openNewForm() {
+    setEditingTaskId(null);
+    setForm(emptyForm());
+    setFormError("");
+    setIsFormOpen(true);
+    if (searchParams.has("new")) setSearchParams({});
+  }
+
+  function closeForm() {
+    setIsFormOpen(false);
+    setEditingTaskId(null);
+    setForm(emptyForm());
+    setFormError("");
+  }
+
+  function editTask(task) {
+    setEditingTaskId(task.id);
+    setForm({
+      date: task.date,
+      taskDescription: task.taskDescription,
+      completed: task.completed,
+    });
+    setFormError("");
+    setIsFormOpen(true);
+  }
+
+  function submitTask(event) {
+    event.preventDefault();
+
+    const taskDescription = form.taskDescription.trim();
+    if (!taskDescription) {
+      setFormError("Enter a task description before saving.");
+      return;
+    }
+    if (form.date > today) {
+      setFormError("The backend accepts task dates up to today only.");
+      return;
+    }
+
+    const request = {
+      date: form.date,
+      taskDescription,
+      completed: form.completed,
+    };
+
+    if (editingTaskId === null) {
+      const nextTaskCount = tasks.length + 1;
+      createTask(request);
+      setCurrentPage(Math.floor((nextTaskCount - 1) / PAGE_SIZE));
+    } else {
+      updateTask(editingTaskId, request);
+    }
+
+    closeForm();
+  }
+
+  function toggleTask(task) {
+    updateTask(task.id, {
+      date: task.date,
+      taskDescription: task.taskDescription,
+      completed: !task.completed,
+    });
+  }
+
+  function removeTask(task) {
+    if (window.confirm(`Delete “${task.taskDescription}”?`)) {
+      deleteTask(task.id);
+    }
+  }
+
+  return (
+    <section className="tasks-page">
+      <div className="tasks-page-heading">
+        <div>
+          <p className="eyebrow">YOUR WORK</p>
+          <h1>My Tasks</h1>
+          <p className="tasks-page-subtitle">Keep your task list clear and manageable.</p>
+        </div>
+        <button className="quick-capture" onClick={openNewForm} type="button"><Plus size={15} /> Add a task</button>
+      </div>
+
+      <div className="task-count-strip">
+        <div><span>All tasks</span><strong>{tasks.length}</strong></div>
+        <div><span>Incomplete</span><strong>{pendingCount}</strong></div>
+        <div><span>Completed</span><strong>{completedCount}</strong></div>
+      </div>
+
+      {isFormOpen && (
+        <form className="task-form-panel" onSubmit={submitTask}>
+          <div className="task-form-heading">
+            <div>
+              <p className="eyebrow">{editingTaskId === null ? "NEW TASK" : "EDIT TASK"}</p>
+              <h2>{editingTaskId === null ? "What needs to get done?" : "Update your task"}</h2>
+            </div>
+            <button aria-label="Close task form" className="icon-button" onClick={closeForm} type="button"><X size={17} /></button>
+          </div>
+
+          <label className="form-field description-field">
+            <span>Task description <small>Required · up to 500 characters</small></span>
+            <textarea
+              autoFocus
+              maxLength={500}
+              onChange={(event) => setForm({ ...form, taskDescription: event.target.value })}
+              placeholder="Describe one task…"
+              required
+              rows={3}
+              value={form.taskDescription}
+            />
+            <small className="character-count">{form.taskDescription.length}/500</small>
+          </label>
+
+          <div className="task-form-options">
+            <label className="form-field date-field">
+              <span>Task date <small>Today or earlier</small></span>
+              <input
+                max={today}
+                onChange={(event) => setForm({ ...form, date: event.target.value })}
+                required
+                type="date"
+                value={form.date}
+              />
+            </label>
+            <label className="completed-field">
+              <input
+                checked={form.completed}
+                onChange={(event) => setForm({ ...form, completed: event.target.checked })}
+                type="checkbox"
+              />
+              <span><Check size={13} /></span>
+              Completed
+            </label>
+          </div>
+
+          {formError && <p className="task-form-error" role="alert">{formError}</p>}
+
+          <div className="task-form-actions">
+            <button className="cancel-button" onClick={closeForm} type="button">Cancel</button>
+            <button className="save-task-button" type="submit">{editingTaskId === null ? "Create task" : "Save changes"}</button>
+          </div>
+        </form>
+      )}
+
+      <div className="task-list-panel">
+        <div className="task-list-heading">
+          <div>
+            <h2>All tasks</h2>
+            <p>Ordered by creation, matching the task API.</p>
+          </div>
+          <span className="page-size-label">10 per page</span>
+        </div>
+
+        <TaskList
+          emptyMessage="No tasks yet. Add one task to get started."
+          onDelete={removeTask}
+          onEdit={editTask}
+          onToggle={toggleTask}
+          tasks={visibleTasks}
+        />
+
+        <div className="task-pagination">
+          <span>{orderedTasks.length === 0 ? "No tasks" : `Page ${safePage + 1} of ${totalPages}`}</span>
+          <div>
+            <button
+              aria-label="Previous task page"
+              disabled={safePage === 0}
+              onClick={() => setCurrentPage(safePage - 1)}
+              type="button"
+            ><ChevronLeft size={16} /> Previous</button>
+            <button
+              aria-label="Next task page"
+              disabled={safePage >= totalPages - 1}
+              onClick={() => setCurrentPage(safePage + 1)}
+              type="button"
+            >Next <ChevronRight size={16} /></button>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export default TasksPage;

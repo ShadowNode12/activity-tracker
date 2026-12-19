@@ -1,7 +1,6 @@
 import {
   BarChart3,
   CalendarDays,
-  CheckSquare,
   CircleHelp,
   Settings,
   Sparkles,
@@ -10,16 +9,10 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import App from "./App.jsx";
 import DashboardPage from "./pages/DashboardPage.jsx";
 import SectionPage from "./pages/SectionPage.jsx";
+import TasksPage from "./pages/TasksPage.jsx";
+import TaskProvider from "./context/TaskProvider.jsx";
 
 const sectionPages = [
-  {
-    path: "tasks",
-    icon: CheckSquare,
-    eyebrow: "YOUR WORK",
-    title: "My Tasks",
-    description: "Plan what matters and keep your day moving.",
-    nextStep: "We’ll add task creation, completion, and editing here next.",
-  },
   {
     path: "calendar",
     icon: CalendarDays,
@@ -56,32 +49,35 @@ const sectionPages = [
 
 function AppRoutes() {
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route element={<App />}>
-          <Route index element={<DashboardPage />} />
-          {sectionPages.map((page) => (
-            <Route
-              key={page.path}
-              path={page.path}
-              element={<SectionPage {...page} />}
-            />
-          ))}
-          <Route
-            path="*"
-            element={(
-              <SectionPage
-                icon={CircleHelp}
-                eyebrow="NOT FOUND"
-                title="Page not found"
-                description="That address doesn’t match one of the app pages."
-                nextStep="Use the sidebar to return to a page in DailyTrack."
+    <TaskProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route element={<App />}>
+            <Route index element={<DashboardPage />} />
+            <Route path="tasks" element={<TasksPage />} />
+            {sectionPages.map((page) => (
+              <Route
+                key={page.path}
+                path={page.path}
+                element={<SectionPage {...page} />}
               />
-            )}
-          />
-        </Route>
-      </Routes>
-    </BrowserRouter>
+            ))}
+            <Route
+              path="*"
+              element={(
+                <SectionPage
+                  icon={CircleHelp}
+                  eyebrow="NOT FOUND"
+                  title="Page not found"
+                  description="That address doesn’t match one of the app pages."
+                  nextStep="Use the sidebar to return to a page in DailyTrack."
+                />
+              )}
+            />
+          </Route>
+        </Routes>
+      </BrowserRouter>
+    </TaskProvider>
   );
 }
 
