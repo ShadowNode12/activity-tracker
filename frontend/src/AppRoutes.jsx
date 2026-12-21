@@ -5,8 +5,10 @@ import PreferencesProvider from "./context/PreferencesProvider.jsx";
 import TaskProvider from "./context/TaskProvider.jsx";
 import AICoachPage from "./pages/AICoachPage.jsx";
 import AnalyticsPage from "./pages/AnalyticsPage.jsx";
+import LoginPage from "./pages/LoginPage.jsx";
 import CalendarPage from "./pages/CalendarPage.jsx";
 import DashboardPage from "./pages/DashboardPage.jsx";
+import SignupPage from "./pages/SignupPage.jsx";
 import SettingsPage from "./pages/SettingsPage.jsx";
 import TasksPage from "./pages/TasksPage.jsx";
 import SectionPage from "./pages/SectionPage.jsx";
@@ -17,6 +19,8 @@ function AppRoutes() {
       <TaskProvider>
         <BrowserRouter>
           <Routes>
+            <Route path="login" element={<LoginPage />} />
+            <Route path="signup" element={<SignupPage />} />
             <Route element={<App />}>
               <Route index element={<DashboardPage />} />
               <Route path="tasks" element={<TasksPage />} />

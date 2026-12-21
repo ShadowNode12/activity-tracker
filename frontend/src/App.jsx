@@ -5,7 +5,7 @@ import {
   Plus,
   Search,
 } from "lucide-react";
-import { Outlet } from "react-router-dom";
+import { Link, Outlet } from "react-router-dom";
 import Sidebar from "./components/Sidebar";
 import "./App.css";
 
@@ -24,9 +24,9 @@ function App() {
           <div className="topbar-actions">
             <button className="quiet-button sort-button" type="button">Sort by <ChevronDown size={14} /></button>
             <button className="quiet-button" type="button"><Filter size={15} /> Filters</button>
-            <button className="user-chip" aria-label="Account menu" type="button">
-              <span className="mini-avatar">A</span><span>Amjad</span><ChevronDown size={13} />
-            </button>
+            <Link className="user-chip" aria-label="Sign in" to="/login">
+              <span className="mini-avatar">A</span><span>Sign in</span><ChevronDown size={13} />
+            </Link>
             <button className="quick-capture" type="button"><Plus size={15} /> Quick Capture</button>
           </div>
         </header>
