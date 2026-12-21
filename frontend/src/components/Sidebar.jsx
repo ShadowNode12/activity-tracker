@@ -9,11 +9,15 @@ import {
   Flame,
   LayoutDashboard,
   ListTodo,
+  Pause,
   Pencil,
+  Play,
+  RotateCcw,
   Settings,
   Sparkles,
 } from "lucide-react";
 import { Link, NavLink } from "react-router-dom";
+import useFocusTimer from "../hooks/useFocusTimer";
 import "./Sidebar.css";
 
 const primaryItems = [
@@ -25,6 +29,8 @@ const primaryItems = [
 ];
 
 function Sidebar() {
+  const timer = useFocusTimer();
+
   return (
     <aside className="sidebar">
       <Link className="sidebar-brand" to="/" aria-label="DailyTrack home">
@@ -68,9 +74,23 @@ function Sidebar() {
           <Clock3 size={15} /><span>Focus timer</span><ChevronDown size={13} />
         </button>
         <div className="timer-card">
-          <div className="timer-meta"><span>FOCUS</span><span><Flame size={12} /> TODAY</span></div>
-          <div className="timer-circle"><strong>25:00</strong><small>REMAINING</small></div>
-          <div className="timer-controls"><button aria-label="Start focus timer" type="button">▶</button><button aria-label="Reset timer" type="button">↻</button></div>
+          <div className="timer-meta">
+            <span>{timer.isComplete ? "COMPLETE" : timer.isRunning ? "FOCUSING" : "READY"}</span>
+            <span><Flame size={12} /> 25 MIN</span>
+          </div>
+          <div className="timer-circle" role="timer" aria-label={`${timer.displayTime} remaining`}>
+            <strong>{timer.displayTime}</strong>
+            <small>{timer.isComplete ? "SESSION DONE" : timer.isRunning ? "REMAINING" : "FOCUS TIME"}</small>
+          </div>
+          <div className="timer-controls">
+            <button
+              aria-label={timer.isRunning ? "Pause focus timer" : timer.isComplete ? "Start another focus session" : "Start focus timer"}
+              onClick={timer.isRunning ? timer.pause : timer.startOrResume}
+              type="button"
+            >{timer.isRunning ? <Pause size={13} fill="currentColor" /> : <Play size={12} fill="currentColor" />}</button>
+            <button aria-label="Reset focus timer" onClick={timer.reset} type="button"><RotateCcw size={13} /></button>
+          </div>
+          <span className="timer-action-hint" aria-live="polite">{timer.isRunning ? "Focus session in progress" : timer.isComplete ? "Nice work. Take a short break." : "Ready when you are"}</span>
         </div>
 
         <div className="energy-row"><span><Sparkles size={15} /> Energy</span><span className="energy-level"><i>●</i><i>●</i><i>●</i></span></div>

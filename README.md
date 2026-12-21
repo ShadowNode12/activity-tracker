@@ -88,7 +88,7 @@ The React frontend uses a warm, minimal dashboard theme and React Router for cli
 
 #### Implemented UI
 
-- Shared application shell with sidebar navigation and responsive layouts.
+- Shared application shell with sidebar navigation, responsive layouts, and a working 25-minute focus timer with pause, resume, and reset controls.
 - Dashboard with task counts, completion rate, streak, and today's tasks.
 - My Tasks page with create, edit, complete, delete, and pagination controls.
 - Calendar page with month navigation, task counts per date, and a selected-day task list.

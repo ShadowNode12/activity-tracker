@@ -30,6 +30,9 @@
 .timer-circle small { margin-top: 2px; color: #a09e96; font-size: 7px; letter-spacing: .15em; }
 .timer-controls { display: flex; justify-content: center; gap: 18px; }
 .timer-controls button { width: 22px; height: 22px; display: grid; place-items: center; border: 0; background: transparent; color: #82837b; font-size: 11px; cursor: pointer; }
+.timer-controls button:hover { color: #52674c; }
+.timer-action-hint { display: block; min-height: 11px; margin-top: 4px; color: #99978f; text-align: center; font-size: 8px; }
+.timer-meta > span:first-child { color: #7b8771; }
 .energy-row { display: flex; justify-content: space-between; align-items: center; margin: 14px 7px 4px; color: #65665e; font-size: 10px; }
 .energy-row > span:first-child { display: inline-flex; align-items: center; gap: 7px; }
 .energy-level { display: flex; gap: 3px; }
