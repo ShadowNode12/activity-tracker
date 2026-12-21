@@ -1,33 +1,41 @@
-import {
-  ChevronDown,
-  Command,
-  Filter,
-  Plus,
-  Search,
-} from "lucide-react";
-import { Link, Outlet } from "react-router-dom";
+import { Plus, Search, UserRound } from "lucide-react";
+import { Link, Outlet, useNavigate } from "react-router-dom";
+import { useState } from "react";
 import Sidebar from "./components/Sidebar";
 import "./App.css";
 
 function App() {
+  const [searchTerm, setSearchTerm] = useState("");
+  const navigate = useNavigate();
+
+  function submitSearch(event) {
+    event.preventDefault();
+    const query = searchTerm.trim();
+    navigate(query ? `/tasks?q=${encodeURIComponent(query)}` : "/tasks");
+  }
+
   return (
     <div className="app-layout">
       <Sidebar />
 
       <main className="main-content">
         <header className="topbar">
-          <label className="search-box">
-            <Search size={16} />
-            <input aria-label="Search tasks" placeholder="Search tasks..." />
-            <kbd><Command size={11} /> K</kbd>
-          </label>
+          <form className="search-box" onSubmit={submitSearch} role="search">
+            <Search aria-hidden="true" size={16} />
+            <input
+              aria-label="Search tasks"
+              onChange={(event) => setSearchTerm(event.target.value)}
+              placeholder="Search tasks..."
+              type="search"
+              value={searchTerm}
+            />
+            <button className="search-submit" type="submit">Go</button>
+          </form>
           <div className="topbar-actions">
-            <button className="quiet-button sort-button" type="button">Sort by <ChevronDown size={14} /></button>
-            <button className="quiet-button" type="button"><Filter size={15} /> Filters</button>
             <Link className="user-chip" aria-label="Sign in" to="/login">
-              <span className="mini-avatar">A</span><span>Sign in</span><ChevronDown size={13} />
+              <span className="mini-avatar"><UserRound size={13} /></span><span>Sign in</span>
             </Link>
-            <button className="quick-capture" type="button"><Plus size={15} /> Quick Capture</button>
+            <Link className="quick-capture" to="/tasks?new=1"><Plus size={15} /> Quick Capture</Link>
           </div>
         </header>
 

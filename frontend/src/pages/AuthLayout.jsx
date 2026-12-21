@@ -25,7 +25,6 @@ function AuthLayout({ eyebrow, title, description, children }) {
           <h1>{title}</h1>
           <p className="auth-description">{description}</p>
           {children}
-          <p className="auth-preview-note">Preview form · account access is not connected yet</p>
         </section>
       </main>
     </div>

@@ -31,9 +31,16 @@ function TasksPage() {
     () => [...tasks].sort((first, second) => first.id - second.id),
     [tasks],
   );
-  const totalPages = Math.ceil(orderedTasks.length / taskPageSize);
+  const searchQuery = searchParams.get("q")?.trim() ?? "";
+  const matchingTasks = useMemo(() => {
+    const query = searchQuery.toLocaleLowerCase();
+    return query
+      ? orderedTasks.filter((task) => task.taskDescription.toLocaleLowerCase().includes(query))
+      : orderedTasks;
+  }, [orderedTasks, searchQuery]);
+  const totalPages = Math.ceil(matchingTasks.length / taskPageSize);
   const safePage = Math.min(currentPage, Math.max(totalPages - 1, 0));
-  const visibleTasks = orderedTasks.slice(safePage * taskPageSize, (safePage + 1) * taskPageSize);
+  const visibleTasks = matchingTasks.slice(safePage * taskPageSize, (safePage + 1) * taskPageSize);
   const completedCount = tasks.filter((task) => task.completed).length;
   const pendingCount = tasks.length - completedCount;
 
@@ -45,11 +52,18 @@ function TasksPage() {
     if (searchParams.has("new")) setSearchParams({});
   }
 
-  function closeForm() {
+  function closeForm(clearSearch = false) {
     setIsFormOpen(false);
     setEditingTaskId(null);
     setForm(emptyForm());
     setFormError("");
+    if (searchParams.has("new") || searchParams.has("date")) {
+      const nextParams = new URLSearchParams(searchParams);
+      nextParams.delete("new");
+      nextParams.delete("date");
+      if (clearSearch) nextParams.delete("q");
+      setSearchParams(nextParams);
+    }
   }
 
   function editTask(task) {
@@ -90,7 +104,7 @@ function TasksPage() {
       updateTask(editingTaskId, request);
     }
 
-    closeForm();
+    closeForm(editingTaskId === null && Boolean(searchQuery));
   }
 
   function toggleTask(task) {
@@ -182,14 +196,14 @@ function TasksPage() {
       <div className="task-list-panel">
         <div className="task-list-heading">
           <div>
-            <h2>All tasks</h2>
-            <p>Ordered by creation, matching the task API.</p>
+            <h2>{searchQuery ? "Search results" : "All tasks"}</h2>
+            <p>{searchQuery ? `${matchingTasks.length} matching tasks` : `${tasks.length} ${tasks.length === 1 ? "task" : "tasks"} in your list`}</p>
           </div>
           <span className="page-size-label">{taskPageSize} per page</span>
         </div>
 
         <TaskList
-          emptyMessage="No tasks yet. Add one task to get started."
+          emptyMessage={searchQuery ? `No tasks match “${searchQuery}”.` : "No tasks yet. Add one task to get started."}
           onDelete={removeTask}
           onEdit={editTask}
           onToggle={toggleTask}
@@ -197,7 +211,7 @@ function TasksPage() {
         />
 
         <div className="task-pagination">
-          <span>{orderedTasks.length === 0 ? "No tasks" : `Page ${safePage + 1} of ${totalPages}`}</span>
+          <span>{matchingTasks.length === 0 ? "No tasks" : `Page ${safePage + 1} of ${totalPages}`}</span>
           <div>
             <button
               aria-label="Previous task page"
@@ -207,7 +221,7 @@ function TasksPage() {
             ><ChevronLeft size={16} /> Previous</button>
             <button
               aria-label="Next task page"
-              disabled={safePage >= totalPages - 1}
+              disabled={matchingTasks.length === 0 || safePage >= totalPages - 1}
               onClick={() => setCurrentPage(safePage + 1)}
               type="button"
             >Next <ChevronRight size={16} /></button>

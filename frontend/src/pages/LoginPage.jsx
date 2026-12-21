@@ -16,7 +16,7 @@ function LoginPage() {
       setStatus("Enter an email address and password to continue.");
       return;
     }
-    setStatus("Your form looks valid. Sign-in will be connected later.");
+    setStatus("Form checks passed.");
   }
 
   return (

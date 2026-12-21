@@ -1,5 +1,6 @@
 import { CalendarDays, CheckCircle2, Flame, ListTodo, Target } from "lucide-react";
 import useTasks from "../context/useTasks";
+import { addDaysToDate, formatTaskDate, getTodayInAppTimezone } from "../utils/taskDates";
 import { calculateTaskProgress } from "../utils/taskProgress";
 import "./AnalyticsPage.css";
 
@@ -9,6 +10,22 @@ function AnalyticsPage() {
   const todayRate = progress.tasksToday
     ? Math.round((progress.completedToday / progress.tasksToday) * 100)
     : 0;
+  const today = getTodayInAppTimezone();
+  const activity = Array.from({ length: 14 }, (_, index) => {
+    const date = addDaysToDate(today, index - 13);
+    const dayTasks = tasks.filter((task) => task.date === date);
+    const utcDate = new Date(`${date}T00:00:00Z`);
+    return {
+      date,
+      dayLabel: new Intl.DateTimeFormat(undefined, { weekday: "short", timeZone: "UTC" }).format(utcDate),
+      shortDate: new Intl.DateTimeFormat(undefined, { month: "numeric", day: "numeric", timeZone: "UTC" }).format(utcDate),
+      total: dayTasks.length,
+      completed: dayTasks.filter((task) => task.completed).length,
+    };
+  });
+  const weeklyActivity = activity.slice(-7);
+  const maxDailyCompleted = Math.max(1, ...weeklyActivity.map((day) => day.completed));
+  const maxDailyTotal = Math.max(1, ...activity.map((day) => day.total));
 
   const metrics = [
     { label: "Total tasks", value: progress.totalTasks, note: "Tasks in your tracker", icon: ListTodo, tone: "sage" },
@@ -57,6 +74,41 @@ function AnalyticsPage() {
             <small>{note}</small>
           </article>
         ))}
+      </div>
+
+      <div className="analytics-chart-grid">
+        <article className="analytics-chart-card">
+          <header className="analytics-chart-heading">
+            <div><p className="eyebrow">LAST 7 DAYS</p><h2>Completed tasks</h2></div>
+            <span className="chart-legend"><i className="completed-legend" /> Completed</span>
+          </header>
+          <div className="weekly-chart" role="img" aria-label="Completed tasks by day for the last seven days">
+            {weeklyActivity.map((day) => (
+              <div className="weekly-chart-column" key={day.date} aria-label={`${formatTaskDate(day.date)}: ${day.completed} completed`}>
+                <div className="weekly-chart-track"><span style={{ height: `${day.completed ? Math.max((day.completed / maxDailyCompleted) * 100, 5) : 2}%` }} /></div>
+                <small>{day.dayLabel.slice(0, 1)}</small>
+              </div>
+            ))}
+          </div>
+        </article>
+
+        <article className="analytics-chart-card">
+          <header className="analytics-chart-heading">
+            <div><p className="eyebrow">LAST 14 DAYS</p><h2>Task activity</h2></div>
+            <div className="chart-legend-group"><span className="chart-legend"><i className="total-legend" /> Total</span><span className="chart-legend"><i className="completed-legend" /> Completed</span></div>
+          </header>
+          <div className="activity-chart" role="img" aria-label="Total and completed tasks by date for the last fourteen days">
+            {activity.map((day) => (
+              <div className="activity-chart-column" key={day.date} aria-label={`${formatTaskDate(day.date)}: ${day.completed} completed of ${day.total} tasks`}>
+                <div className="activity-chart-track">
+                  <span className="activity-total-bar" style={{ height: `${day.total ? Math.max((day.total / maxDailyTotal) * 100, 5) : 2}%` }} />
+                  <span className="activity-completed-bar" style={{ height: `${day.completed ? Math.max((day.completed / maxDailyTotal) * 100, 5) : 0}%` }} />
+                </div>
+                <small>{day.shortDate}</small>
+              </div>
+            ))}
+          </div>
+        </article>
       </div>
     </section>
   );

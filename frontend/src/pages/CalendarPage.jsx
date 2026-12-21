@@ -148,6 +148,7 @@ function CalendarPage() {
           <TaskList
             emptyMessage="No tasks recorded for this date."
             onToggle={toggleTask}
+            showDate={false}
             showActions={false}
             tasks={selectedTasks}
           />

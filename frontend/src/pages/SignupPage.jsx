@@ -23,7 +23,7 @@ function SignupPage() {
       return;
     }
 
-    setStatus("Your form looks valid. Account creation will be connected later.");
+    setStatus("Form checks passed.");
   }
 
   return (

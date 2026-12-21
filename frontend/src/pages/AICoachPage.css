@@ -10,7 +10,6 @@
 .coach-intro-copy > p:not(.eyebrow) { max-width: 450px; color: #77766e; font-size: 10px; line-height: 1.6; }
 .coach-preview-button { display: inline-flex; align-items: center; gap: 7px; min-height: 34px; margin-top: 15px; padding: 0 12px; border: 0; border-radius: 6px; background: #30322e; color: white; font-size: 10px; font-weight: 600; cursor: pointer; }
 .coach-preview-button:hover { background: #494b43; }
-.coach-preview-note { display: block; margin-top: 7px; color: #8a887f; font-size: 8px; }
 .coach-orbit { position: relative; width: 200px; height: 200px; flex: 0 0 200px; display: grid; place-items: center; margin-right: 25px; }
 .orbit-ring { position: absolute; display: block; border: 1px solid #d7d0c1; border-radius: 50%; }
 .orbit-ring-one { width: 164px; height: 164px; }

@@ -27,7 +27,7 @@ function DashboardPage() {
           <div className="greeting-icon">✳</div>
           <div>
             <p className="eyebrow">YOUR DAILY OVERVIEW</p>
-            <h1>Good day,<br />Amjad.</h1>
+            <h1>Good day.</h1>
             <p className="greeting-note">A little progress each day adds up.</p>
           </div>
         </div>
@@ -65,6 +65,7 @@ function DashboardPage() {
         <TaskList
           emptyMessage="No tasks scheduled for today. Add a task to get started."
           onToggle={toggleTask}
+          showDate={false}
           showActions={false}
           tasks={todayTasks}
         />

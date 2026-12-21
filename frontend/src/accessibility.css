@@ -1,0 +1,111 @@
+/* Keep secondary content readable across the small component styles. */
+body :is(
+  p,
+  button,
+  label,
+  input,
+  textarea,
+  select,
+  legend,
+  time,
+  .eyebrow,
+  .menu-heading,
+  .menu-item,
+  .task-status,
+  .calendar-weekday,
+  .calendar-day-number,
+  .calendar-legend,
+  .calendar-add-text,
+  .chart-legend,
+  .task-list-heading,
+  .task-count-strip,
+  .form-field,
+  .completed-field,
+  .settings-choice,
+  .settings-save-status,
+  .auth-switch-link,
+  .auth-field,
+  .auth-submit-button,
+  .settings-helper,
+  .page-size-label,
+  .task-row-copy,
+  .task-pagination,
+  .coach-context-strip,
+  .coach-response-card,
+  .analytics-metric-card
+) {
+  font-size: max(12px, 1em) !important;
+}
+
+body small,
+body kbd {
+  font-size: max(10px, 1em) !important;
+}
+
+body :is(
+  .eyebrow,
+  .menu-heading,
+  .greeting-note,
+  .today-count span,
+  .overview-stat > span,
+  .view-all,
+  .section-page-title p,
+  .section-welcome-card p:last-child,
+  .timer-meta,
+  .timer-circle small,
+  .timer-action-hint,
+  .analytics-heading > p:last-child,
+  .analytics-rate-card > p,
+  .analytics-streak-card > p:last-child,
+  .analytics-today-rate,
+  .analytics-metric-card > p,
+  .analytics-metric-card > small,
+  .analytics-chart-heading,
+  .weekly-chart-column small,
+  .activity-chart-column small,
+  .coach-heading > p:last-child,
+  .coach-intro-copy > p:not(.eyebrow),
+  .coach-context-strip span,
+  .coach-response-card p,
+  .coach-empty-state p,
+  .calendar-page-heading > div > p:last-child,
+  .calendar-weekday,
+  .calendar-day-markers small,
+  .calendar-legend,
+  .selected-day-heading > div > p:last-child,
+  .calendar-future-note,
+  .calendar-add-text,
+  .tasks-page-subtitle,
+  .task-count-strip > div,
+  .form-field small,
+  .character-count,
+  .task-list-heading p,
+  .page-size-label,
+  .task-row-copy time,
+  .task-empty-state,
+  .task-pagination,
+  .settings-heading > p:last-child,
+  .settings-group-heading p,
+  .settings-choice-group legend,
+  .settings-helper,
+  .appearance-current small,
+  .appearance-current-label,
+  .settings-save-status,
+  .auth-description,
+  .auth-story-footer,
+  .auth-field small,
+  .auth-switch-link
+) {
+  color: #5f5f58 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -56,7 +56,6 @@ function AICoachPage() {
           <button className="coach-preview-button" onClick={() => setShowSample((visible) => !visible)} type="button">
             <WandSparkles size={15} /> {showSample ? "Hide sample" : "Show sample coaching"}
           </button>
-          <small className="coach-preview-note">Sample preview based on your current demo tasks</small>
         </div>
         <div className="coach-orbit" aria-hidden="true">
           <span className="orbit-ring orbit-ring-one" />

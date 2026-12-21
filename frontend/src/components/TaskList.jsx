@@ -1,7 +1,7 @@
 import { Check, Pencil, Trash2 } from "lucide-react";
 import { formatTaskDate } from "../utils/taskDates";
 
-function TaskList({ tasks, onToggle, onEdit, onDelete, emptyMessage, showActions = true }) {
+function TaskList({ tasks, onToggle, onEdit, onDelete, emptyMessage, showActions = true, showDate = true }) {
   if (tasks.length === 0) {
     return <div className="task-empty-state">{emptyMessage}</div>;
   }
@@ -20,11 +20,9 @@ function TaskList({ tasks, onToggle, onEdit, onDelete, emptyMessage, showActions
           </button>
           <div className="task-row-copy">
             <p>{task.taskDescription}</p>
-            <time dateTime={task.date}>{formatTaskDate(task.date)}</time>
+            {showDate && <time dateTime={task.date}>{formatTaskDate(task.date)}</time>}
           </div>
-          <span className={`task-status ${task.completed ? "complete" : "pending"}`}>
-            {task.completed ? "Completed" : "Incomplete"}
-          </span>
+          {task.completed && <span className="task-status complete">Completed</span>}
           {showActions && (
             <div className="task-row-actions">
               <button aria-label={`Edit ${task.taskDescription}`} onClick={() => onEdit(task)} type="button"><Pencil size={15} /></button>
