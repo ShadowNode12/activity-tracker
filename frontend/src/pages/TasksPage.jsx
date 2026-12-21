@@ -3,10 +3,9 @@ import { Check, ChevronLeft, ChevronRight, Plus, X } from "lucide-react";
 import { useSearchParams } from "react-router-dom";
 import TaskList from "../components/TaskList";
 import useTasks from "../context/useTasks";
+import usePreferences from "../context/usePreferences";
 import { getTodayInAppTimezone } from "../utils/taskDates";
 import "./TasksPage.css";
-
-const PAGE_SIZE = 10;
 
 function emptyForm(preferredDate) {
   const today = getTodayInAppTimezone();
@@ -19,6 +18,7 @@ function emptyForm(preferredDate) {
 
 function TasksPage() {
   const { tasks, createTask, updateTask, deleteTask } = useTasks();
+  const { taskPageSize } = usePreferences();
   const [searchParams, setSearchParams] = useSearchParams();
   const [currentPage, setCurrentPage] = useState(0);
   const [editingTaskId, setEditingTaskId] = useState(null);
@@ -31,9 +31,9 @@ function TasksPage() {
     () => [...tasks].sort((first, second) => first.id - second.id),
     [tasks],
   );
-  const totalPages = Math.ceil(orderedTasks.length / PAGE_SIZE);
+  const totalPages = Math.ceil(orderedTasks.length / taskPageSize);
   const safePage = Math.min(currentPage, Math.max(totalPages - 1, 0));
-  const visibleTasks = orderedTasks.slice(safePage * PAGE_SIZE, (safePage + 1) * PAGE_SIZE);
+  const visibleTasks = orderedTasks.slice(safePage * taskPageSize, (safePage + 1) * taskPageSize);
   const completedCount = tasks.filter((task) => task.completed).length;
   const pendingCount = tasks.length - completedCount;
 
@@ -85,7 +85,7 @@ function TasksPage() {
     if (editingTaskId === null) {
       const nextTaskCount = tasks.length + 1;
       createTask(request);
-      setCurrentPage(Math.floor((nextTaskCount - 1) / PAGE_SIZE));
+      setCurrentPage(Math.floor((nextTaskCount - 1) / taskPageSize));
     } else {
       updateTask(editingTaskId, request);
     }
@@ -185,7 +185,7 @@ function TasksPage() {
             <h2>All tasks</h2>
             <p>Ordered by creation, matching the task API.</p>
           </div>
-          <span className="page-size-label">10 per page</span>
+          <span className="page-size-label">{taskPageSize} per page</span>
         </div>
 
         <TaskList

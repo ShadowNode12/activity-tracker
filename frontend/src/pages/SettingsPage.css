@@ -1,0 +1,41 @@
+.settings-page { padding: 28px 0 24px; }
+.settings-heading .eyebrow { margin-bottom: 5px; }
+.settings-heading h1 { font: 700 25px 'Manrope', sans-serif; letter-spacing: -.6px; }
+.settings-heading > p:last-child { margin-top: 5px; color: #85847d; font-size: 11px; }
+.settings-groups { max-width: 820px; display: grid; gap: 12px; margin-top: 21px; }
+.settings-group { padding: 18px 20px; border: 1px solid #eae7df; border-radius: 10px; background: #fff; box-shadow: 0 3px 12px #322f2508; }
+.settings-group-heading { display: flex; align-items: center; gap: 11px; padding-bottom: 14px; border-bottom: 1px solid #f0eee9; }
+.settings-group-icon { width: 34px; height: 34px; flex: 0 0 34px; display: grid; place-items: center; border-radius: 9px; background: #edf0e9; color: #718168; }
+.task-settings-icon { background: #f2eee2; color: #968258; }
+.appearance-settings-icon { background: #e9edec; color: #687b76; }
+.settings-group-heading h2 { margin-bottom: 3px; color: #41423c; font: 700 12px 'Manrope', sans-serif; }
+.settings-group-heading p { color: #929088; font-size: 9px; }
+.settings-choice-group { min-width: 0; padding: 14px 0 0; border: 0; }
+.settings-choice-group legend { margin-bottom: 8px; color: #67675f; font-size: 9px; font-weight: 600; }
+.settings-choice-grid { display: grid; gap: 8px; }
+.focus-choice-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.page-size-choice-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.settings-choice { position: relative; min-height: 46px; display: flex; align-items: baseline; justify-content: center; gap: 4px; padding: 12px 8px 9px; border: 1px solid #e9e6df; border-radius: 7px; background: #fff; color: #6c6c64; cursor: pointer; }
+.settings-choice:hover { background: #f9f8f4; }
+.settings-choice.selected { border-color: #9ba991; background: #f1f3ed; color: #4f6349; }
+.settings-choice input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.settings-choice:focus-within { outline: 2px solid #81947a; outline-offset: 2px; }
+.settings-choice strong { font: 700 13px 'Manrope', sans-serif; }
+.settings-choice small { font-size: 8px; }
+.choice-check { position: absolute; top: 5px; right: 6px; width: 15px; height: 15px; display: grid; place-items: center; border-radius: 50%; background: #829477; color: #fff; }
+.settings-helper { margin-top: 8px; color: #939188; font-size: 8px; }
+.appearance-current { display: flex; align-items: center; gap: 9px; padding-top: 13px; }
+.theme-swatch { width: 27px; height: 27px; flex: 0 0 27px; border: 1px solid #e1ddcf; border-radius: 7px; background: linear-gradient(135deg, #f0eadb 0 50%, #819477 50% 75%, #fff 75%); }
+.appearance-current > span:nth-child(2) { flex: 1; display: flex; flex-direction: column; gap: 3px; }
+.appearance-current strong { color: #4a4b45; font-size: 9px; }
+.appearance-current small { color: #96948c; font-size: 8px; }
+.appearance-current-label { padding: 4px 6px; border-radius: 4px; background: #f3f2ed; color: #87867d; font-size: 7px; font-weight: 700; letter-spacing: .08em; }
+.settings-save-status { max-width: 820px; margin-top: 12px; color: #9a988f; text-align: right; font-size: 8px; transition: color .15s ease; }
+.settings-save-status.visible { color: #718168; }
+
+@media (max-width: 600px) {
+  .settings-page { padding-top: 23px; }
+  .settings-group { padding: 15px; }
+  .settings-choice-grid { gap: 6px; }
+  .settings-choice { min-height: 42px; padding-left: 3px; padding-right: 3px; }
+}

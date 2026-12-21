@@ -4,7 +4,6 @@ import {
   Check,
   CheckSquare,
   ChevronDown,
-  CircleHelp,
   Clock3,
   Flame,
   LayoutDashboard,
@@ -76,7 +75,7 @@ function Sidebar() {
         <div className="timer-card">
           <div className="timer-meta">
             <span>{timer.isComplete ? "COMPLETE" : timer.isRunning ? "FOCUSING" : "READY"}</span>
-            <span><Flame size={12} /> 25 MIN</span>
+            <span><Flame size={12} /> {timer.focusDurationMinutes} MIN</span>
           </div>
           <div className="timer-circle" role="timer" aria-label={`${timer.displayTime} remaining`}>
             <strong>{timer.displayTime}</strong>
@@ -98,7 +97,6 @@ function Sidebar() {
 
       <div className="sidebar-bottom">
         <NavLink className={({ isActive }) => `menu-item ${isActive ? "active" : ""}`} to="/settings"><Settings size={16} /><span>Settings</span></NavLink>
-        <button className="menu-item" type="button"><CircleHelp size={16} /><span>Help center</span></button>
         <div className="sidebar-profile"><span className="profile-avatar">A</span><span><strong>Amjad</strong><small>Personal space</small></span><ListTodo size={15} /></div>
       </div>
     </aside>

@@ -1,59 +1,46 @@
-import { CircleHelp, Settings } from "lucide-react";
+import { CircleHelp } from "lucide-react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import App from "./App.jsx";
-import DashboardPage from "./pages/DashboardPage.jsx";
-import AnalyticsPage from "./pages/AnalyticsPage.jsx";
-import SectionPage from "./pages/SectionPage.jsx";
-import TasksPage from "./pages/TasksPage.jsx";
-import CalendarPage from "./pages/CalendarPage.jsx";
-import AICoachPage from "./pages/AICoachPage.jsx";
+import PreferencesProvider from "./context/PreferencesProvider.jsx";
 import TaskProvider from "./context/TaskProvider.jsx";
-
-const sectionPages = [
-  {
-    path: "settings",
-    icon: Settings,
-    eyebrow: "YOUR PREFERENCES",
-    title: "Settings",
-    description: "Make DailyTrack feel comfortable for your routine.",
-    nextStep: "We’ll add useful personal preferences as the app takes shape.",
-  },
-];
+import AICoachPage from "./pages/AICoachPage.jsx";
+import AnalyticsPage from "./pages/AnalyticsPage.jsx";
+import CalendarPage from "./pages/CalendarPage.jsx";
+import DashboardPage from "./pages/DashboardPage.jsx";
+import SettingsPage from "./pages/SettingsPage.jsx";
+import TasksPage from "./pages/TasksPage.jsx";
+import SectionPage from "./pages/SectionPage.jsx";
 
 function AppRoutes() {
   return (
-    <TaskProvider>
-      <BrowserRouter>
-        <Routes>
-          <Route element={<App />}>
-            <Route index element={<DashboardPage />} />
-            <Route path="tasks" element={<TasksPage />} />
-            <Route path="calendar" element={<CalendarPage />} />
-            <Route path="analytics" element={<AnalyticsPage />} />
-            <Route path="ai-coach" element={<AICoachPage />} />
-            {sectionPages.map((page) => (
+    <PreferencesProvider>
+      <TaskProvider>
+        <BrowserRouter>
+          <Routes>
+            <Route element={<App />}>
+              <Route index element={<DashboardPage />} />
+              <Route path="tasks" element={<TasksPage />} />
+              <Route path="calendar" element={<CalendarPage />} />
+              <Route path="analytics" element={<AnalyticsPage />} />
+              <Route path="ai-coach" element={<AICoachPage />} />
+              <Route path="settings" element={<SettingsPage />} />
               <Route
-                key={page.path}
-                path={page.path}
-                element={<SectionPage {...page} />}
+                path="*"
+                element={(
+                  <SectionPage
+                    icon={CircleHelp}
+                    eyebrow="NOT FOUND"
+                    title="Page not found"
+                    description="That address doesn’t match one of the app pages."
+                    nextStep="Use the sidebar to return to a page in DailyTrack."
+                  />
+                )}
               />
-            ))}
-            <Route
-              path="*"
-              element={(
-                <SectionPage
-                  icon={CircleHelp}
-                  eyebrow="NOT FOUND"
-                  title="Page not found"
-                  description="That address doesn’t match one of the app pages."
-                  nextStep="Use the sidebar to return to a page in DailyTrack."
-                />
-              )}
-            />
-          </Route>
-        </Routes>
-      </BrowserRouter>
-    </TaskProvider>
+            </Route>
+          </Routes>
+        </BrowserRouter>
+      </TaskProvider>
+    </PreferencesProvider>
   );
 }
 

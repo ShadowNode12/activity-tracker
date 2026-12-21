@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
-
-const FOCUS_DURATION_SECONDS = 25 * 60;
+import usePreferences from "../context/usePreferences";
 
 function useFocusTimer() {
-  const [remainingSeconds, setRemainingSeconds] = useState(FOCUS_DURATION_SECONDS);
+  const { focusDurationMinutes } = usePreferences();
+  const focusDurationSeconds = focusDurationMinutes * 60;
+  const [remainingSeconds, setRemainingSeconds] = useState(null);
   const [endTime, setEndTime] = useState(null);
   const [isRunning, setIsRunning] = useState(false);
   const [isComplete, setIsComplete] = useState(false);
@@ -27,12 +28,13 @@ function useFocusTimer() {
   }, [endTime, isRunning]);
 
   function startOrResume() {
-    if (isComplete || remainingSeconds === 0) {
-      setRemainingSeconds(FOCUS_DURATION_SECONDS);
-      setEndTime(Date.now() + FOCUS_DURATION_SECONDS * 1000);
+    const secondsToRun = remainingSeconds ?? focusDurationSeconds;
+    if (isComplete || secondsToRun === 0) {
+      setRemainingSeconds(focusDurationSeconds);
+      setEndTime(Date.now() + focusDurationSeconds * 1000);
       setIsComplete(false);
     } else {
-      setEndTime(Date.now() + remainingSeconds * 1000);
+      setEndTime(Date.now() + secondsToRun * 1000);
     }
     setIsRunning(true);
   }
@@ -49,14 +51,16 @@ function useFocusTimer() {
     setIsRunning(false);
     setIsComplete(false);
     setEndTime(null);
-    setRemainingSeconds(FOCUS_DURATION_SECONDS);
+    setRemainingSeconds(null);
   }
 
-  const minutes = Math.floor(remainingSeconds / 60).toString().padStart(2, "0");
-  const seconds = (remainingSeconds % 60).toString().padStart(2, "0");
+  const displayedSeconds = remainingSeconds ?? focusDurationSeconds;
+  const minutes = Math.floor(displayedSeconds / 60).toString().padStart(2, "0");
+  const seconds = (displayedSeconds % 60).toString().padStart(2, "0");
 
   return {
     displayTime: `${minutes}:${seconds}`,
+    focusDurationMinutes,
     isRunning,
     isComplete,
     startOrResume,
