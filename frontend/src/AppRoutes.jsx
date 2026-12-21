@@ -1,4 +1,4 @@
-import { CircleHelp, Settings, Sparkles } from "lucide-react";
+import { CircleHelp, Settings } from "lucide-react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import App from "./App.jsx";
 import DashboardPage from "./pages/DashboardPage.jsx";
@@ -6,17 +6,10 @@ import AnalyticsPage from "./pages/AnalyticsPage.jsx";
 import SectionPage from "./pages/SectionPage.jsx";
 import TasksPage from "./pages/TasksPage.jsx";
 import CalendarPage from "./pages/CalendarPage.jsx";
+import AICoachPage from "./pages/AICoachPage.jsx";
 import TaskProvider from "./context/TaskProvider.jsx";
 
 const sectionPages = [
-  {
-    path: "ai-coach",
-    icon: Sparkles,
-    eyebrow: "PERSONAL GUIDANCE",
-    title: "AI Coach",
-    description: "Get thoughtful prompts to help you stay on track.",
-    nextStep: "We’ll design the coaching experience after the core task flow.",
-  },
   {
     path: "settings",
     icon: Settings,
@@ -37,6 +30,7 @@ function AppRoutes() {
             <Route path="tasks" element={<TasksPage />} />
             <Route path="calendar" element={<CalendarPage />} />
             <Route path="analytics" element={<AnalyticsPage />} />
+            <Route path="ai-coach" element={<AICoachPage />} />
             {sectionPages.map((page) => (
               <Route
                 key={page.path}

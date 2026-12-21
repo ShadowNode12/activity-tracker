@@ -93,7 +93,8 @@ The React frontend uses a warm, minimal dashboard theme and React Router for cli
 - My Tasks page with create, edit, complete, delete, and pagination controls.
 - Calendar page with month navigation, task counts per date, and a selected-day task list.
 - Analytics page showing progress metrics supported by the backend.
-- AI Coach and Settings routes are present as page scaffolds.
+- AI Coach page with a sample preview matching the backend response fields: `summary`, `feedback`, `suggestion`, and `motivation`.
+- Settings route is present as a page scaffold.
 - Task UI fields match the backend contract: `id`, `date`, `taskDescription`, and `completed`.
 - Task dates are limited to today or earlier, and descriptions are limited to 500 characters to match backend validation.
 
@@ -105,7 +106,7 @@ The React frontend uses a warm, minimal dashboard theme and React Router for cli
 
 #### Planned Frontend Work
 
-- Complete the AI Coach and Settings pages.
+- Complete the Settings page.
 - Add signup and login screens.
 - Integrate the frontend with backend authentication and REST APIs.
 - Replace demo data with API responses and handle loading and error states.
