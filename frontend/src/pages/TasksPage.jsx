@@ -8,9 +8,10 @@ import "./TasksPage.css";
 
 const PAGE_SIZE = 10;
 
-function emptyForm() {
+function emptyForm(preferredDate) {
+  const today = getTodayInAppTimezone();
   return {
-    date: getTodayInAppTimezone(),
+    date: preferredDate && preferredDate <= today ? preferredDate : today,
     taskDescription: "",
     completed: false,
   };
@@ -21,7 +22,7 @@ function TasksPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const [currentPage, setCurrentPage] = useState(0);
   const [editingTaskId, setEditingTaskId] = useState(null);
-  const [form, setForm] = useState(emptyForm);
+  const [form, setForm] = useState(() => emptyForm(searchParams.get("date")));
   const [formError, setFormError] = useState("");
   const [isFormOpen, setIsFormOpen] = useState(searchParams.get("new") === "1");
   const today = getTodayInAppTimezone();
@@ -38,7 +39,7 @@ function TasksPage() {
 
   function openNewForm() {
     setEditingTaskId(null);
-    setForm(emptyForm());
+    setForm(emptyForm(searchParams.get("date")));
     setFormError("");
     setIsFormOpen(true);
     if (searchParams.has("new")) setSearchParams({});
