@@ -86,3 +86,6 @@
   .overview-stat > strong { font-size: 22px; }
   .board-heading h2 { font-size: 18px; }
 }
+.data-status { margin: 10px 0; padding: 10px 12px; border: 1px solid #dce5d7; border-radius: 6px; background: #f1f5ee; color: #5b7154; font-size: 12px; }
+.data-status.error { border-color: #ecd4ce; background: #fbf1ee; color: #9b5547; }
+.user-chip { padding: 5px; }

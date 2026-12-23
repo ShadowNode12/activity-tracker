@@ -1,29 +1,45 @@
 import { useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import AuthLayout from "./AuthLayout";
+import useAuth from "../context/useAuth";
 
 function SignupPage() {
+  const { signup } = useAuth();
+  const navigate = useNavigate();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [status, setStatus] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isError, setIsError] = useState(false);
 
-  function submitSignup(event) {
+  async function submitSignup(event) {
     event.preventDefault();
+    setStatus("");
+    setIsError(false);
 
-    if (!name.trim() || !email.trim() || !password.trim()) {
-      setStatus("Complete each required field before continuing.");
-      return;
-    }
     if (password !== confirmPassword) {
+      setIsError(true);
       setStatus("The passwords do not match.");
       return;
     }
 
-    setStatus("Form checks passed.");
+    setIsSubmitting(true);
+    try {
+      await signup(name.trim(), email.trim(), password);
+      navigate("/login", {
+        replace: true,
+        state: { message: "Account created. Sign in with your new account." },
+      });
+    } catch (error) {
+      setIsError(true);
+      setStatus(error.message);
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
@@ -91,8 +107,10 @@ function SignupPage() {
             value={confirmPassword}
           />
         </label>
-        <button className="auth-submit-button" type="submit">Create account</button>
-        {status && <p className={`auth-form-status ${status.includes("do not match") ? "error" : ""}`} role="status">{status}</p>}
+        <button className="auth-submit-button" disabled={isSubmitting} type="submit">
+          {isSubmitting ? "Creating account…" : "Create account"}
+        </button>
+        {status && <p className={isError ? "auth-form-status error" : "auth-form-status"} role={isError ? "alert" : "status"}>{status}</p>}
       </form>
       <p className="auth-switch-link">Already have an account? <Link to="/login">Sign in</Link></p>
     </AuthLayout>

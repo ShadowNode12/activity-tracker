@@ -1,22 +1,36 @@
 import { useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import AuthLayout from "./AuthLayout";
+import useAuth from "../context/useAuth";
 
 function LoginPage() {
+  const { login } = useAuth();
+  const navigate = useNavigate();
+  const location = useLocation();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-  const [status, setStatus] = useState("");
+  const [status, setStatus] = useState(location.state?.message ?? "");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isError, setIsError] = useState(false);
 
-  function submitLogin(event) {
+  async function submitLogin(event) {
     event.preventDefault();
+    setStatus("");
+    setIsError(false);
+    setIsSubmitting(true);
 
-    if (!email.trim() || !password.trim()) {
-      setStatus("Enter an email address and password to continue.");
-      return;
+    try {
+      await login(email.trim(), password);
+      const destination = location.state?.from?.pathname || "/";
+      navigate(destination, { replace: true });
+    } catch (error) {
+      setIsError(true);
+      setStatus(error.message);
+    } finally {
+      setIsSubmitting(false);
     }
-    setStatus("Form checks passed.");
   }
 
   return (
@@ -58,8 +72,10 @@ function LoginPage() {
             >{showPassword ? <EyeOff size={16} /> : <Eye size={16} />}</button>
           </span>
         </label>
-        <button className="auth-submit-button" type="submit">Sign in</button>
-        {status && <p className="auth-form-status" role="status">{status}</p>}
+        <button className="auth-submit-button" disabled={isSubmitting} type="submit">
+          {isSubmitting ? "Signing in…" : "Sign in"}
+        </button>
+        {status && <p className={isError ? "auth-form-status error" : "auth-form-status"} role={isError ? "alert" : "status"}>{status}</p>}
       </form>
       <p className="auth-switch-link">New to DailyTrack? <Link to="/signup">Create an account</Link></p>
     </AuthLayout>

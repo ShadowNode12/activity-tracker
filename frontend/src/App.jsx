@@ -1,17 +1,26 @@
-import { Plus, Search, UserRound } from "lucide-react";
-import { Link, Outlet, useNavigate } from "react-router-dom";
+import { Search, UserRound } from "lucide-react";
+import { Outlet, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import Sidebar from "./components/Sidebar";
+import useAuth from "./context/useAuth";
+import useTasks from "./context/useTasks";
 import "./App.css";
 
 function App() {
   const [searchTerm, setSearchTerm] = useState("");
   const navigate = useNavigate();
+  const { auth, logout } = useAuth();
+  const { error, isLoading } = useTasks();
 
   function submitSearch(event) {
     event.preventDefault();
     const query = searchTerm.trim();
-    navigate(query ? `/tasks?q=${encodeURIComponent(query)}` : "/tasks");
+    navigate(query ? "/tasks?q=" + encodeURIComponent(query) : "/tasks");
+  }
+
+  function signOut() {
+    logout();
+    navigate("/login", { replace: true });
   }
 
   return (
@@ -32,13 +41,15 @@ function App() {
             <button className="search-submit" type="submit">Go</button>
           </form>
           <div className="topbar-actions">
-            <Link className="user-chip" aria-label="Sign in" to="/login">
-              <span className="mini-avatar"><UserRound size={13} /></span><span>Sign in</span>
-            </Link>
-            <Link className="quick-capture" to="/tasks?new=1"><Plus size={15} /> Quick Capture</Link>
+            <button className="user-chip" onClick={signOut} type="button">
+              <span className="mini-avatar"><UserRound size={13} /></span>
+              <span>{auth?.userDTO?.name || "Account"} · Sign out</span>
+            </button>
           </div>
         </header>
 
+        {isLoading && <p className="data-status" role="status">Loading your tasks…</p>}
+        {error && <p className="data-status error" role="alert">{error}</p>}
         <Outlet />
       </main>
     </div>

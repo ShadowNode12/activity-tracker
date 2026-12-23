@@ -1,5 +1,6 @@
-import { useRef, useState } from "react";
-import { initialTasks } from "../data/initialTasks";
+import { useEffect, useState } from "react";
+import { apiRequest } from "../api/apiRequest";
+import useAuth from "./useAuth";
 import { TaskContext } from "./taskContext";
 
 function sortById(tasks) {
@@ -7,40 +8,111 @@ function sortById(tasks) {
 }
 
 function TaskProvider({ children }) {
-  const [tasks, setTasks] = useState(() => sortById(initialTasks));
-  const nextId = useRef(initialTasks.reduce((highest, task) => Math.max(highest, task.id), 0) + 1);
+  const { auth, logout } = useAuth();
+  const [tasks, setTasks] = useState([]);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState("");
 
-  function createTask(request) {
-    const task = {
-      id: nextId.current,
-      date: request.date,
-      taskDescription: request.taskDescription.trim(),
-      completed: request.completed,
+  useEffect(() => {
+    let isCurrent = true;
+
+    async function loadTasks() {
+      if (!auth?.token) {
+        setTasks([]);
+        setError("");
+        setIsLoading(false);
+        return;
+      }
+
+      setTasks([]);
+      setError("");
+      setIsLoading(true);
+
+      try {
+        const allTasks = [];
+        let pageNumber = 0;
+        let lastPage = false;
+
+        while (!lastPage) {
+          const result = await apiRequest(
+            "/api/tasks?page=" + pageNumber + "&size=100",
+            { token: auth.token },
+          );
+          allTasks.push(...result.tasks);
+          lastPage = result.last;
+          pageNumber += 1;
+        }
+
+        if (isCurrent) setTasks(sortById(allTasks));
+      } catch (loadError) {
+        if (loadError.status === 401) logout();
+        if (isCurrent) setError(loadError.message);
+      } finally {
+        if (isCurrent) setIsLoading(false);
+      }
+    }
+
+    loadTasks();
+
+    return () => {
+      isCurrent = false;
     };
+  }, [auth?.token, logout]);
 
-    nextId.current += 1;
-    setTasks((currentTasks) => sortById([...currentTasks, task]));
+  async function createTask(request) {
+    try {
+      const task = await apiRequest("/api/tasks", {
+        method: "POST",
+        body: request,
+        token: auth?.token,
+      });
+      setTasks((current) => sortById([...current, task]));
+      setError("");
+      return true;
+    } catch (requestError) {
+      if (requestError.status === 401) logout();
+      setError(requestError.message);
+      return false;
+    }
   }
 
-  function updateTask(taskId, request) {
-    setTasks((currentTasks) => sortById(currentTasks.map((task) => {
-      if (task.id !== taskId) return task;
-
-      return {
-        id: task.id,
-        date: request.date,
-        taskDescription: request.taskDescription.trim(),
-        completed: request.completed,
-      };
-    })));
+  async function updateTask(taskId, request) {
+    try {
+      const updatedTask = await apiRequest("/api/tasks/" + taskId, {
+        method: "PUT",
+        body: request,
+        token: auth?.token,
+      });
+      setTasks((current) => sortById(current.map(
+        (task) => task.id === taskId ? updatedTask : task,
+      )));
+      setError("");
+      return true;
+    } catch (requestError) {
+      if (requestError.status === 401) logout();
+      setError(requestError.message);
+      return false;
+    }
   }
 
-  function deleteTask(taskId) {
-    setTasks((currentTasks) => currentTasks.filter((task) => task.id !== taskId));
+  async function deleteTask(taskId) {
+    try {
+      await apiRequest("/api/tasks/" + taskId, {
+        method: "DELETE",
+        token: auth?.token,
+      });
+      setTasks((current) => current.filter((task) => task.id !== taskId));
+      setError("");
+      return true;
+    } catch (requestError) {
+      if (requestError.status === 401) logout();
+      setError(requestError.message);
+      return false;
+    }
   }
 
   return (
-    <TaskContext.Provider value={{ tasks, createTask, updateTask, deleteTask }}>
+    <TaskContext.Provider value={{ tasks, isLoading, error, createTask, updateTask, deleteTask }}>
       {children}
     </TaskContext.Provider>
   );

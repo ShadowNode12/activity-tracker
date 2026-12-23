@@ -24,6 +24,7 @@ function TasksPage() {
   const [editingTaskId, setEditingTaskId] = useState(null);
   const [form, setForm] = useState(() => emptyForm(searchParams.get("date")));
   const [formError, setFormError] = useState("");
+  const [isSaving, setIsSaving] = useState(false);
   const [isFormOpen, setIsFormOpen] = useState(searchParams.get("new") === "1");
   const today = getTodayInAppTimezone();
 
@@ -77,7 +78,7 @@ function TasksPage() {
     setIsFormOpen(true);
   }
 
-  function submitTask(event) {
+  async function submitTask(event) {
     event.preventDefault();
 
     const taskDescription = form.taskDescription.trim();
@@ -90,36 +91,49 @@ function TasksPage() {
       return;
     }
 
+    setFormError("");
+    setIsSaving(true);
     const request = {
       date: form.date,
       taskDescription,
       completed: form.completed,
     };
 
-    if (editingTaskId === null) {
+    try {
+      const isNewTask = editingTaskId === null;
       const nextTaskCount = tasks.length + 1;
-      createTask(request);
-      setCurrentPage(Math.floor((nextTaskCount - 1) / taskPageSize));
-    } else {
-      updateTask(editingTaskId, request);
-    }
+      const saved = isNewTask
+        ? await createTask(request)
+        : await updateTask(editingTaskId, request);
 
-    closeForm(editingTaskId === null && Boolean(searchQuery));
+      if (!saved) {
+        setFormError("The task could not be saved. Check the message above and try again.");
+        return;
+      }
+
+      if (isNewTask) {
+        setCurrentPage(Math.floor((nextTaskCount - 1) / taskPageSize));
+      }
+      closeForm(isNewTask && Boolean(searchQuery));
+    } finally {
+      setIsSaving(false);
+    }
   }
 
-  function toggleTask(task) {
-    updateTask(task.id, {
+  async function toggleTask(task) {
+    await updateTask(task.id, {
       date: task.date,
       taskDescription: task.taskDescription,
       completed: !task.completed,
     });
   }
 
-  function removeTask(task) {
-    if (window.confirm(`Delete “${task.taskDescription}”?`)) {
-      deleteTask(task.id);
+  async function removeTask(task) {
+    if (window.confirm("Delete “" + task.taskDescription + "”?")) {
+      await deleteTask(task.id);
     }
   }
+
 
   return (
     <section className="tasks-page">
@@ -188,7 +202,7 @@ function TasksPage() {
 
           <div className="task-form-actions">
             <button className="cancel-button" onClick={closeForm} type="button">Cancel</button>
-            <button className="save-task-button" type="submit">{editingTaskId === null ? "Create task" : "Save changes"}</button>
+            <button className="save-task-button" disabled={isSaving} type="submit">{isSaving ? "Saving…" : editingTaskId === null ? "Create task" : "Save changes"}</button>
           </div>
         </form>
       )}
@@ -233,3 +247,5 @@ function TasksPage() {
 }
 
 export default TasksPage;
+
+
