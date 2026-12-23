@@ -7,8 +7,9 @@
 .search-submit { padding: 5px 8px; border: 0; border-radius: 5px; background: #f0efe9; color: #55564f; font-size: 12px; cursor: pointer; }
 .search-submit:hover { background: #e6e5dc; }
 .topbar-actions { display: flex; align-items: center; gap: 16px; }
-.user-chip { display: inline-flex; align-items: center; gap: 7px; border: 0; background: transparent; color: #44453f; text-decoration: none; font-size: 13px; cursor: pointer; }
-.mini-avatar { width: 25px; height: 25px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: #e7e4da; color: #4e5049; }
+.user-chip { min-height: 38px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 0 14px; border: 0; border-radius: 18px; background: #242522; color: #fff; font-size: 12px; font-weight: 600; cursor: pointer; box-shadow: 0 3px 8px #2425221a; transition: background .18s ease, transform .18s ease; }
+.user-chip:hover { background: #41423c; transform: translateY(-1px); }
+.user-chip:focus-visible { outline: 3px solid #829477; outline-offset: 2px; }
 .quick-capture { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 38px; border: 0; border-radius: 18px; padding: 0 14px; background: #242522; color: #fff; text-decoration: none; font-size: 12px; font-weight: 600; cursor: pointer; box-shadow: 0 3px 8px #2425221a; }
 .quick-capture:hover { background: #41423c; }
 .daily-overview { min-height: 194px; display: grid; grid-template-columns: minmax(235px, 1.35fr) repeat(4, minmax(100px, .65fr)); align-items: center; gap: 22px; margin: 0 -36px; padding: 25px 42px 23px; background: #f0eadb; }
@@ -60,7 +61,6 @@
   .main-content { padding: 0 17px 18px; }
   .topbar { min-height: 62px; padding: 12px 0; }
   .topbar-actions { gap: 10px; }
-  .user-chip > span:not(.mini-avatar) { display: none; }
   .quick-capture { padding: 0 11px; }
   .daily-overview { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 17px 12px; margin: 0 -17px; padding: 22px 20px; }
   .greeting-block { grid-column: 1 / -1; }
@@ -88,4 +88,3 @@
 }
 .data-status { margin: 10px 0; padding: 10px 12px; border: 1px solid #dce5d7; border-radius: 6px; background: #f1f5ee; color: #5b7154; font-size: 12px; }
 .data-status.error { border-color: #ecd4ce; background: #fbf1ee; color: #9b5547; }
-.user-chip { padding: 5px; }

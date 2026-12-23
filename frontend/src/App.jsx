@@ -1,4 +1,4 @@
-import { Search, UserRound } from "lucide-react";
+import { LogOut, Search } from "lucide-react";
 import { Outlet, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import Sidebar from "./components/Sidebar";
@@ -9,7 +9,7 @@ import "./App.css";
 function App() {
   const [searchTerm, setSearchTerm] = useState("");
   const navigate = useNavigate();
-  const { auth, logout } = useAuth();
+  const { logout } = useAuth();
   const { error, isLoading } = useTasks();
 
   function submitSearch(event) {
@@ -41,9 +41,9 @@ function App() {
             <button className="search-submit" type="submit">Go</button>
           </form>
           <div className="topbar-actions">
-            <button className="user-chip" onClick={signOut} type="button">
-              <span className="mini-avatar"><UserRound size={13} /></span>
-              <span>{auth?.userDTO?.name || "Account"} · Sign out</span>
+            <button aria-label="Sign out of DailyTrack" className="user-chip" onClick={signOut} type="button">
+              <LogOut aria-hidden="true" size={15} />
+              <span>Sign out</span>
             </button>
           </div>
         </header>
