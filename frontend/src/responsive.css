@@ -1,0 +1,335 @@
+/* Give compact screens a layout designed for touch instead of shrinking desktop UI. */
+@media (max-width: 600px) {
+  body :is(
+    p,
+    button,
+    label,
+    input,
+    textarea,
+    select,
+    legend,
+    time,
+    .eyebrow,
+    .menu-heading,
+    .menu-item,
+    .task-status,
+    .calendar-weekday,
+    .calendar-day-number,
+    .calendar-legend,
+    .calendar-add-text,
+    .chart-legend,
+    .task-list-heading,
+    .task-count-strip,
+    .form-field,
+    .completed-field,
+    .settings-choice,
+    .settings-save-status,
+    .auth-switch-link,
+    .auth-field,
+    .auth-submit-button,
+    .settings-helper,
+    .page-size-label,
+    .task-row-copy,
+    .task-pagination,
+    .coach-context-strip,
+    .coach-response-card,
+    .analytics-metric-card
+  ) {
+    font-size: max(14px, 1em) !important;
+  }
+
+  body small,
+  body kbd {
+    font-size: max(12px, 1em) !important;
+  }
+
+  .sample-badge,
+  .appearance-current-label {
+    font-size: 11px !important;
+  }
+
+  .app-layout {
+    display: block;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  .main-content {
+    width: 100%;
+    max-width: none;
+    padding: 0 16px calc(88px + env(safe-area-inset-bottom));
+  }
+
+  .topbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    min-height: 0;
+    padding: 12px 0 15px;
+  }
+
+  .search-box {
+    width: auto;
+    min-width: 0;
+    height: 44px;
+  }
+
+  .topbar-actions {
+    min-width: 0;
+    justify-self: end;
+  }
+
+  .user-chip {
+    min-height: 44px;
+    padding: 0 12px;
+    white-space: nowrap;
+  }
+
+  .daily-overview {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 12px;
+    margin: 0 -16px;
+    padding: 22px 18px;
+  }
+
+  .greeting-block {
+    grid-column: 1 / -1;
+  }
+
+  .greeting-block h1,
+  .section-page-title h1,
+  .tasks-page-heading h1,
+  .calendar-page-heading h1,
+  .analytics-heading h1,
+  .settings-heading h1,
+  .coach-heading h1 {
+    font-size: clamp(24px, 6vw, 30px);
+  }
+
+  .today-count,
+  .overview-stat {
+    min-width: 0;
+    padding-left: 12px;
+  }
+
+  .today-count strong {
+    font-size: clamp(32px, 9vw, 40px);
+  }
+
+  .overview-stat > strong {
+    font-size: clamp(21px, 6vw, 27px);
+  }
+
+  .dashboard-task-preview,
+  .task-form-panel,
+  .task-list-panel,
+  .calendar-layout,
+  .analytics-chart-grid,
+  .settings-groups,
+  .coach-response-grid {
+    min-width: 0;
+  }
+
+  .calendar-layout,
+  .analytics-chart-grid,
+  .settings-groups,
+  .coach-response-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .analytics-metric-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sidebar {
+    position: fixed;
+    z-index: 20;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    min-height: calc(66px + env(safe-area-inset-bottom));
+    flex-direction: row;
+    align-items: stretch;
+    padding: 5px 8px calc(5px + env(safe-area-inset-bottom));
+    border: 0;
+    border-top: 1px solid #e8e5dd;
+    box-shadow: 0 -5px 20px #29291f0c;
+  }
+
+  .sidebar-brand,
+  .sidebar-scroll > .menu-heading,
+  .sidebar-divider,
+  .timer-title,
+  .timer-card {
+    display: none;
+  }
+
+  .sidebar-scroll {
+    min-width: 0;
+    flex: 5 1 0;
+    overflow: visible;
+  }
+
+  .sidebar-menu {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 2px;
+  }
+
+  .sidebar-menu .menu-item,
+  .sidebar-bottom .menu-item {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    min-height: 54px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 4px;
+    padding: 4px 1px;
+    margin: 0;
+    font-size: clamp(9px, 2.8vw, 11px) !important;
+    line-height: 1.1;
+    text-align: center;
+  }
+
+  .sidebar-menu .menu-item > span:nth-child(2),
+  .sidebar-bottom .menu-item > span {
+    display: block;
+    flex: none;
+    overflow-wrap: anywhere;
+  }
+
+  .sidebar-menu .menu-item > svg,
+  .sidebar-bottom .menu-item > svg {
+    width: 19px;
+    height: 19px;
+    flex: 0 0 auto;
+  }
+
+  .menu-badge {
+    position: absolute;
+    top: 1px;
+    right: calc(50% - 22px);
+    min-width: 16px;
+    height: 16px;
+    padding: 0 3px;
+    font-size: 10px !important;
+  }
+
+  .sidebar-bottom {
+    width: auto;
+    min-width: 0;
+    flex: 1 1 0;
+    display: flex;
+    align-items: stretch;
+    padding: 0 0 0 3px;
+    border: 0;
+    border-left: 1px solid #efede8;
+  }
+
+  .sidebar-bottom .menu-item {
+    width: 100%;
+  }
+
+  .month-controls button,
+  .calendar-today-button,
+  .task-completion-toggle,
+  .task-row-actions button,
+  .task-pagination button,
+  .cancel-button,
+  .save-task-button,
+  .calendar-add-button,
+  .settings-choice {
+    min-height: 44px;
+  }
+
+  .task-row-actions button {
+    width: 40px;
+  }
+
+  .calendar-day {
+    min-height: 58px;
+  }
+
+  .auth-layout {
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 16px;
+  }
+
+  .auth-main {
+    min-height: calc(100vh - 32px);
+    min-height: calc(100dvh - 32px);
+  }
+
+  .auth-card {
+    width: min(100%, 460px);
+    padding: clamp(22px, 6vw, 30px);
+  }
+
+  .auth-field > input,
+  .password-input-wrap > input,
+  .password-visibility-button,
+  .auth-submit-button {
+    min-height: 46px;
+  }
+
+  .password-visibility-button {
+    height: 46px;
+  }
+
+  .task-count-strip {
+    gap: 8px;
+    padding: 12px 10px;
+  }
+
+  .task-count-strip > div {
+    min-width: 0;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .task-row {
+    min-height: 64px;
+    padding-right: 8px;
+    padding-left: 10px;
+  }
+}
+
+@media (max-width: 370px) {
+  .main-content {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .daily-overview {
+    margin-right: -12px;
+    margin-left: -12px;
+    padding-right: 14px;
+    padding-left: 14px;
+  }
+
+  .topbar {
+    gap: 7px;
+  }
+
+  .user-chip {
+    gap: 5px;
+    padding-right: 9px;
+    padding-left: 9px;
+  }
+
+  .task-count-strip > div {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
