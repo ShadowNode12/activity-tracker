@@ -1,7 +1,7 @@
 .sidebar { width: 226px; min-height: 100vh; flex: 0 0 226px; display: flex; flex-direction: column; padding: 21px 13px 13px; background: #fff; border-right: 1px solid #ebe9e3; }
-.sidebar-brand { display: flex; align-items: center; gap: 9px; padding: 0 8px; margin: 0 0 25px; color: #272824; text-decoration: none; font: 800 15px 'Manrope', sans-serif; letter-spacing: -.6px; }
+.sidebar-brand { display: flex; align-items: center; gap: 10px; padding: 0 8px; margin: 0 0 25px; color: #272824; text-decoration: none; font: 800 clamp(17px, 1.3vw, 19px) 'Manrope', sans-serif; letter-spacing: -.6px; }
 .sidebar-brand > span:last-child > span { color: #6b6a63; font-weight: 500; }
-.brand-icon { width: 25px; height: 25px; display: grid; place-items: center; border: 1.5px solid #2d302a; border-radius: 6px; color: #2d302a; }
+.brand-icon { width: clamp(29px, 2.2vw, 34px); height: clamp(29px, 2.2vw, 34px); display: grid; place-items: center; border: 1.5px solid #2d302a; border-radius: 7px; color: #2d302a; }
 .sidebar-scroll { flex: 1; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #e5e2d9 transparent; }
 .menu-heading { margin: 0 0 9px; padding-left: 10px; color: #6b6a63; font-size: 10px; font-weight: 700; letter-spacing: .1em; }
 .sidebar-menu { display: flex; flex-direction: column; gap: 3px; }
@@ -17,8 +17,8 @@
 .timer-card { padding: 12px 4px 5px; }
 .timer-meta { display: flex; justify-content: center; gap: 13px; color: #6b6a63; font-size: 10px; font-weight: 700; letter-spacing: .08em; }
 .timer-meta span:last-child { display: inline-flex; align-items: center; gap: 3px; color: #936248; }
-.timer-circle { width: 102px; height: 102px; display: flex; align-items: center; justify-content: center; flex-direction: column; margin: 11px auto 5px; border: 1.5px solid #829477; border-radius: 50%; box-shadow: inset 0 0 0 4px #fff, inset 0 0 0 5px #e4e9de; }
-.timer-circle strong { font: 500 21px 'Manrope', sans-serif; }
+.timer-circle { width: clamp(112px, 8.8vw, 124px); height: clamp(112px, 8.8vw, 124px); display: flex; align-items: center; justify-content: center; flex-direction: column; margin: 13px auto 7px; border: 1.5px solid #829477; border-radius: 50%; box-shadow: inset 0 0 0 4px #fff, inset 0 0 0 5px #e4e9de; }
+.timer-circle strong { font: 500 clamp(23px, 1.8vw, 26px) 'Manrope', sans-serif; }
 .timer-circle small { margin-top: 2px; color: #62635c; font-size: 7px !important; letter-spacing: .15em; line-height: normal; white-space: nowrap; }
 .timer-controls { display: flex; justify-content: center; gap: 18px; }
 .timer-controls button { width: 30px; height: 30px; display: grid; place-items: center; border: 0; border-radius: 6px; background: transparent; color: #65665f; cursor: pointer; }
