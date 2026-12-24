@@ -1,7 +1,7 @@
 .sidebar { width: 226px; min-height: 100vh; flex: 0 0 226px; display: flex; flex-direction: column; padding: 21px 13px 13px; background: #fff; border-right: 1px solid #ebe9e3; }
 .sidebar-brand { display: flex; align-items: center; gap: 10px; padding: 0 8px; margin: 0 0 25px; color: #272824; text-decoration: none; font: 800 clamp(17px, 1.3vw, 19px) 'Manrope', sans-serif; letter-spacing: -.6px; }
 .sidebar-brand > span:last-child > span { color: #6b6a63; font-weight: 500; }
-.brand-icon { width: clamp(29px, 2.2vw, 34px); height: clamp(29px, 2.2vw, 34px); display: grid; place-items: center; border: 1.5px solid #2d302a; border-radius: 7px; color: #2d302a; }
+.brand-icon { width: clamp(29px, 2.2vw, 34px); height: clamp(29px, 2.2vw, 34px); display: grid; place-items: center; border: 1.5px solid #718369; border-radius: 8px; background: linear-gradient(145deg, #91a187, #718369); color: #fff; box-shadow: 0 2px 6px #52674c2b; }
 .sidebar-scroll { flex: 1; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #e5e2d9 transparent; }
 .menu-heading { margin: 0 0 9px; padding-left: 10px; color: #6b6a63; font-size: 10px; font-weight: 700; letter-spacing: .1em; }
 .sidebar-menu { display: flex; flex-direction: column; gap: 3px; }

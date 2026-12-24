@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { apiRequest } from "../api/apiRequest";
 import useAuth from "./useAuth";
+import useProgress from "./useProgress";
 import { TaskContext } from "./taskContext";
 
 function sortById(tasks) {
@@ -9,6 +10,7 @@ function sortById(tasks) {
 
 function TaskProvider({ children }) {
   const { auth, logout } = useAuth();
+  const { refreshProgress } = useProgress();
   const [tasks, setTasks] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
@@ -68,6 +70,7 @@ function TaskProvider({ children }) {
       });
       setTasks((current) => sortById([...current, task]));
       setError("");
+      void refreshProgress();
       return true;
     } catch (requestError) {
       if (requestError.status === 401) logout();
@@ -87,6 +90,7 @@ function TaskProvider({ children }) {
         (task) => task.id === taskId ? updatedTask : task,
       )));
       setError("");
+      void refreshProgress();
       return true;
     } catch (requestError) {
       if (requestError.status === 401) logout();
@@ -103,6 +107,7 @@ function TaskProvider({ children }) {
       });
       setTasks((current) => current.filter((task) => task.id !== taskId));
       setError("");
+      void refreshProgress();
       return true;
     } catch (requestError) {
       if (requestError.status === 401) logout();

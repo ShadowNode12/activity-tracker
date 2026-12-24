@@ -4,6 +4,7 @@ import App from "./App.jsx";
 import PreferencesProvider from "./context/PreferencesProvider.jsx";
 import TaskProvider from "./context/TaskProvider.jsx";
 import AuthProvider from "./context/AuthProvider.jsx";
+import ProgressProvider from "./context/ProgressProvider.jsx";
 import AICoachPage from "./pages/AICoachPage.jsx";
 import AnalyticsPage from "./pages/AnalyticsPage.jsx";
 import LoginPage from "./pages/LoginPage.jsx";
@@ -19,9 +20,10 @@ function AppRoutes() {
   return (
     <BrowserRouter>
       <AuthProvider>
-        <PreferencesProvider>
-          <TaskProvider>
-            <Routes>
+        <ProgressProvider>
+          <PreferencesProvider>
+            <TaskProvider>
+              <Routes>
               <Route path="login" element={<LoginPage />} />
               <Route path="signup" element={<SignupPage />} />
               <Route element={<ProtectedRoute />}>
@@ -46,9 +48,10 @@ function AppRoutes() {
                   />
                 </Route>
               </Route>
-            </Routes>
-          </TaskProvider>
-        </PreferencesProvider>
+              </Routes>
+            </TaskProvider>
+          </PreferencesProvider>
+        </ProgressProvider>
       </AuthProvider>
     </BrowserRouter>
   );

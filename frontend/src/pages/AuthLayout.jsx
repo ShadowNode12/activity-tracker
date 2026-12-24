@@ -1,4 +1,4 @@
-import { CheckSquare } from "lucide-react";
+import { Check } from "lucide-react";
 import { Link } from "react-router-dom";
 import "./AuthPages.css";
 
@@ -7,7 +7,7 @@ function AuthLayout({ eyebrow, title, description, children }) {
     <div className="auth-layout">
       <aside className="auth-story">
         <Link className="auth-brand" to="/" aria-label="DailyTrack home">
-          <span className="auth-brand-icon"><CheckSquare size={17} /></span>
+          <span className="auth-brand-icon"><Check size={17} strokeWidth={3} /></span>
           <span>Daily<span>Track</span></span>
         </Link>
         <div className="auth-story-copy">

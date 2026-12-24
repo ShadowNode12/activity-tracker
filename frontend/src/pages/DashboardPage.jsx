@@ -2,12 +2,14 @@ import { ChevronRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import TaskList from "../components/TaskList";
 import useTasks from "../context/useTasks";
+import useProgress from "../context/useProgress";
 import { getTodayInAppTimezone } from "../utils/taskDates";
 import { calculateTaskProgress } from "../utils/taskProgress";
 
 function DashboardPage() {
   const { tasks, updateTask } = useTasks();
-  const progress = calculateTaskProgress(tasks);
+  const { progress: serverProgress, isLoading: isProgressLoading, error: progressError } = useProgress();
+  const progress = serverProgress ?? calculateTaskProgress(tasks);
   const todayTasks = tasks
     .filter((task) => task.date === getTodayInAppTimezone())
     .slice(0, 4);
@@ -22,6 +24,8 @@ function DashboardPage() {
 
   return (
     <>
+      {isProgressLoading && !serverProgress && <p className="data-status" role="status">Loading your progress…</p>}
+      {progressError && <p className="data-status error" role="alert">Progress summary unavailable. Showing values calculated from your loaded tasks.</p>}
       <section className="daily-overview">
         <div className="greeting-block">
           <div className="greeting-icon">✳</div>
