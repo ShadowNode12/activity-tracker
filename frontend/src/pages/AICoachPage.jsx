@@ -81,21 +81,21 @@ function AICoachPage() {
             {loading ? "Preparing your coaching…" : coaching ? "Refresh coaching" : "Get coaching"}
           </button>
         </div>
-        <div className="coach-orbit" aria-hidden="true">
+        {coaching ? (
+          <div className="coach-hero-response" aria-live="polite">
+            <p className="eyebrow">YOUR NEXT STEP</p>
+            <p>{coaching.suggestion}</p>
+            <span>{coaching.motivation}</span>
+          </div>
+        ) : <div className="coach-orbit" aria-hidden="true">
           <span className="orbit-ring orbit-ring-one" />
           <span className="orbit-ring orbit-ring-two" />
           <span className="orbit-center"><Sparkles size={27} /></span>
           <i className="orbit-dot orbit-dot-one" />
           <i className="orbit-dot orbit-dot-two" />
           <i className="orbit-dot orbit-dot-three" />
-        </div>
+        </div>}
       </section>
-
-      <div className="coach-context-strip">
-        <span><strong>{tasksToday.length}</strong> tasks today</span>
-        <span><strong>{progress.completedTasks}</strong> completed overall</span>
-        <span><strong>{Math.round(progress.completionRate)}%</strong> completion rate</span>
-      </div>
 
       <div className="coach-response-heading">
         <div><p className="eyebrow">COACHING NOTES</p><h2>Your guidance</h2></div>
@@ -128,6 +128,12 @@ function AICoachPage() {
           </div>
         </div>
       )}
+
+      <div className="coach-context-strip">
+        <span><strong>{tasksToday.length}</strong> tasks today</span>
+        <span><strong>{progress.completedTasks}</strong> completed overall</span>
+        <span><strong>{Math.round(progress.completionRate)}%</strong> completion rate</span>
+      </div>
     </section>
   );
 }

@@ -29,7 +29,7 @@ function TasksPage() {
   const today = getTodayInAppTimezone();
 
   const orderedTasks = useMemo(
-    () => [...tasks].sort((first, second) => first.id - second.id),
+    () => [...tasks].sort((first, second) => second.id - first.id),
     [tasks],
   );
   const searchQuery = searchParams.get("q")?.trim() ?? "";
@@ -101,7 +101,6 @@ function TasksPage() {
 
     try {
       const isNewTask = editingTaskId === null;
-      const nextTaskCount = tasks.length + 1;
       const saved = isNewTask
         ? await createTask(request)
         : await updateTask(editingTaskId, request);
@@ -112,7 +111,7 @@ function TasksPage() {
       }
 
       if (isNewTask) {
-        setCurrentPage(Math.floor((nextTaskCount - 1) / taskPageSize));
+        setCurrentPage(0);
       }
       closeForm(isNewTask && Boolean(searchQuery));
     } finally {

@@ -51,9 +51,9 @@
 .weekly-chart-track span { width: 100%; min-height: 2px; display: block; border-radius: 4px 4px 0 0; background: #829477; }
 .weekly-chart-column small { color: #55564f; font-size: 10px; }
 .activity-line-chart { display: block; width: 100%; height: clamp(150px, 18vw, 180px); margin-top: 3px; overflow: visible; }
-.activity-chart-gridline line { stroke: #e8e5dd; stroke-width: 1; stroke-dasharray: 3 5; vector-effect: non-scaling-stroke; }
+.activity-chart-gridline line { stroke: #ece9e2; stroke-width: 1; vector-effect: non-scaling-stroke; }
 .activity-chart-gridline text, .activity-chart-date { fill: #62635c; font: 10px 'DM Sans', sans-serif; }
-.activity-total-line, .activity-completed-line { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.activity-total-line, .activity-completed-line { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 .activity-total-line { stroke: #ad9564; }
 .activity-completed-line { stroke: #718768; }
 .activity-total-point, .activity-completed-point { stroke-width: 1.5; vector-effect: non-scaling-stroke; }

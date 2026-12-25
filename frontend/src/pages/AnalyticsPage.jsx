@@ -133,12 +133,16 @@ function AnalyticsPage() {
             <polyline className="activity-completed-line" points={completedLine} />
             {chartActivity.map((day, index) => (
               <g key={day.date}>
-                <ellipse className="activity-total-point" cx={day.x} cy={day.totalY} rx="7" ry="4">
-                  <title>{`${formatTaskDate(day.date)}: ${day.total} total tasks`}</title>
-                </ellipse>
-                <ellipse className="activity-completed-point" cx={day.x} cy={day.completedY} rx="7" ry="4">
-                  <title>{`${formatTaskDate(day.date)}: ${day.completed} completed tasks`}</title>
-                </ellipse>
+                {index === chartActivity.length - 1 && (
+                  <>
+                    <circle className="activity-total-point" cx={day.x} cy={day.totalY} r="4.5">
+                      <title>{`${formatTaskDate(day.date)}: ${day.total} total tasks`}</title>
+                    </circle>
+                    <circle className="activity-completed-point" cx={day.x} cy={day.completedY} r="3">
+                      <title>{`${formatTaskDate(day.date)}: ${day.completed} completed tasks`}</title>
+                    </circle>
+                  </>
+                )}
                 {(index % 2 === 0 || index === chartActivity.length - 1) && (
                   <text className="activity-chart-date" x={day.x} y="169" textAnchor="middle">{day.shortDate}</text>
                 )}
