@@ -1,7 +1,7 @@
 import { CalendarDays, CheckCircle2, Flame, ListTodo, Target } from "lucide-react";
 import useTasks from "../context/useTasks";
 import useProgress from "../context/useProgress";
-import { addDaysToDate, formatTaskDate, getTodayInAppTimezone } from "../utils/taskDates";
+import { formatTaskDate, getTodayInAppTimezone } from "../utils/taskDates";
 import { calculateTaskProgress } from "../utils/taskProgress";
 import "./AnalyticsPage.css";
 
@@ -13,8 +13,9 @@ function AnalyticsPage() {
     ? Math.round((progress.completedToday / progress.tasksToday) * 100)
     : 0;
   const today = getTodayInAppTimezone();
-  const activity = Array.from({ length: 14 }, (_, index) => {
-    const date = addDaysToDate(today, index - 13);
+  const [currentYear, currentMonth, currentDay] = today.split("-").map(Number);
+  const activity = Array.from({ length: currentDay }, (_, index) => {
+    const date = `${currentYear}-${String(currentMonth).padStart(2, "0")}-${String(index + 1).padStart(2, "0")}`;
     const dayTasks = tasks.filter((task) => task.date === date);
     const utcDate = new Date(`${date}T00:00:00Z`);
     return {
@@ -34,7 +35,7 @@ function AnalyticsPage() {
   const chartBottom = 138;
   const chartHeight = chartBottom - chartTop;
   const chartActivity = activity.map((day, index) => {
-    const x = chartLeft + (index / (activity.length - 1)) * (chartRight - chartLeft);
+    const x = chartLeft + (index / Math.max(activity.length - 1, 1)) * (chartRight - chartLeft);
     return {
       ...day,
       x,
@@ -115,11 +116,11 @@ function AnalyticsPage() {
 
         <article className="analytics-chart-card">
           <header className="analytics-chart-heading">
-            <div><p className="eyebrow">LAST 14 DAYS</p><h2>Task activity</h2></div>
+            <div><p className="eyebrow">THIS MONTH</p><h2>Task activity</h2></div>
             <div className="chart-legend-group"><span className="chart-legend line-legend"><i className="total-legend" /> Total</span><span className="chart-legend line-legend"><i className="completed-legend" /> Completed</span></div>
           </header>
-          <svg className="activity-line-chart" viewBox="0 0 640 180" preserveAspectRatio="none" role="img" aria-label="Line chart comparing total and completed tasks for each of the last fourteen days">
-            <title>Daily task activity over the last fourteen days</title>
+          <svg className="activity-line-chart" viewBox="0 0 640 180" preserveAspectRatio="none" role="img" aria-label="Line chart comparing total and completed tasks for each day this month so far">
+            <title>Daily task activity this month so far</title>
             {activityTicks.map((tick) => {
               const y = chartBottom - (tick / maxDailyTotal) * chartHeight;
               return (
@@ -143,7 +144,7 @@ function AnalyticsPage() {
                     </circle>
                   </>
                 )}
-                {(index % 2 === 0 || index === chartActivity.length - 1) && (
+                {(index === 0 || (index + 1) % 5 === 0 || index === chartActivity.length - 1) && (
                   <text className="activity-chart-date" x={day.x} y="169" textAnchor="middle">{day.shortDate}</text>
                 )}
               </g>

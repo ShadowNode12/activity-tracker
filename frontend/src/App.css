@@ -7,6 +7,8 @@
 .search-submit { padding: 5px 8px; border: 0; border-radius: 5px; background: #f0efe9; color: #55564f; font-size: 12px; cursor: pointer; }
 .search-submit:hover { background: #e6e5dc; }
 .topbar-actions { display: flex; align-items: center; gap: 16px; }
+.signed-in-user { display: inline-flex; align-items: center; gap: 8px; color: #4b4d46; font-size: 12px; font-weight: 600; }
+.signed-in-avatar { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: #e8ede4; color: #5e7356; font-size: 13px; }
 .user-chip { min-height: 38px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 0 14px; border: 0; border-radius: 18px; background: #242522; color: #fff; font-size: 12px; font-weight: 600; cursor: pointer; box-shadow: 0 3px 8px #2425221a; transition: background .18s ease, transform .18s ease; }
 .user-chip:hover { background: #41423c; transform: translateY(-1px); }
 .user-chip:focus-visible { outline: 3px solid #829477; outline-offset: 2px; }

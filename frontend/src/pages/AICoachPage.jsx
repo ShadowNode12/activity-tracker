@@ -81,20 +81,20 @@ function AICoachPage() {
             {loading ? "Preparing your coaching…" : coaching ? "Refresh coaching" : "Get coaching"}
           </button>
         </div>
-        {coaching ? (
-          <div className="coach-hero-response" aria-live="polite">
-            <p className="eyebrow">YOUR NEXT STEP</p>
-            <p>{coaching.suggestion}</p>
-            <span>{coaching.motivation}</span>
-          </div>
-        ) : <div className="coach-orbit" aria-hidden="true">
-          <span className="orbit-ring orbit-ring-one" />
-          <span className="orbit-ring orbit-ring-two" />
-          <span className="orbit-center"><Sparkles size={27} /></span>
-          <i className="orbit-dot orbit-dot-one" />
-          <i className="orbit-dot orbit-dot-two" />
-          <i className="orbit-dot orbit-dot-three" />
-        </div>}
+        <div className="coach-hero-response" aria-live="polite">
+          {coaching ? responseSections.map(({ field, label }) => (
+            <div className="coach-hero-note" key={field}>
+              <span>{label}</span>
+              <p>{coaching[field]}</p>
+            </div>
+          )) : (
+            <div className="coach-hero-welcome">
+              <Sparkles size={22} />
+              <strong>{loading ? "Preparing your guidance" : "Your guidance will appear here"}</strong>
+              <p>{loading ? "The coach is reviewing your recent activity." : "Choose Get coaching to see your summary, feedback, next step, and motivation in this panel."}</p>
+            </div>
+          )}
+        </div>
       </section>
 
       <div className="coach-response-heading">

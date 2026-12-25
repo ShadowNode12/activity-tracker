@@ -9,7 +9,7 @@ import "./App.css";
 function App() {
   const [searchTerm, setSearchTerm] = useState("");
   const navigate = useNavigate();
-  const { logout } = useAuth();
+  const { auth, logout } = useAuth();
   const { error, isLoading } = useTasks();
 
   function submitSearch(event) {
@@ -41,6 +41,10 @@ function App() {
             <button className="search-submit" type="submit">Go</button>
           </form>
           <div className="topbar-actions">
+            <span className="signed-in-user" title={auth?.userDTO?.email}>
+              <span className="signed-in-avatar" aria-hidden="true">{auth?.userDTO?.name?.trim()?.charAt(0)?.toUpperCase() || "U"}</span>
+              <span className="signed-in-name">{auth?.userDTO?.name || "Account"}</span>
+            </span>
             <button aria-label="Sign out of DailyTrack" className="user-chip" onClick={signOut} type="button">
               <LogOut aria-hidden="true" size={15} />
               <span>Sign out</span>
