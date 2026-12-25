@@ -1,30 +1,11 @@
 import { useMemo, useState } from "react";
-import { Heart, Lightbulb, MessageCircle, Sparkles, WandSparkles } from "lucide-react";
+import { Heart, Lightbulb, LoaderCircle, MessageCircle, Sparkles, WandSparkles } from "lucide-react";
+import { apiRequest } from "../api/apiRequest";
+import useAuth from "../context/useAuth";
 import useTasks from "../context/useTasks";
 import { getTodayInAppTimezone } from "../utils/taskDates";
 import { calculateTaskProgress } from "../utils/taskProgress";
 import "./AICoachPage.css";
-
-function makeSampleCoaching(progress, tasks) {
-  const today = getTodayInAppTimezone();
-  const incompleteToday = tasks.find((task) => task.date === today && !task.completed);
-  const rate = Math.round(progress.completionRate);
-
-  return {
-    summary: progress.totalTasks === 0
-      ? "There are no task records yet, so this is a good moment to choose one small priority."
-      : `You have completed ${progress.completedTasks} of ${progress.totalTasks} tasks overall, for a ${rate}% completion rate.`,
-    feedback: progress.tasksToday === 0
-      ? "You have not recorded any tasks for today yet. A short, focused list can make it easier to begin."
-      : `You have completed ${progress.completedToday} of ${progress.tasksToday} tasks dated today.`,
-    suggestion: incompleteToday
-      ? `Choose one next step and give it your attention: “${incompleteToday.taskDescription}”.`
-      : "Choose one small task for today and give it a clear start and finish.",
-    motivation: progress.currentStreak > 0
-      ? `You have completed tasks on ${progress.currentStreak} consecutive day${progress.currentStreak === 1 ? "" : "s"}. Keep your next step manageable.`
-      : "A fresh start can be one small task. Begin with something you can finish.",
-  };
-}
 
 const responseSections = [
   { field: "summary", label: "Summary", icon: MessageCircle, tone: "sage" },
@@ -34,10 +15,47 @@ const responseSections = [
 ];
 
 function AICoachPage() {
+  const { auth, logout } = useAuth();
   const { tasks } = useTasks();
-  const [showSample, setShowSample] = useState(false);
+  const [coaching, setCoaching] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
   const progress = useMemo(() => calculateTaskProgress(tasks), [tasks]);
-  const sample = useMemo(() => makeSampleCoaching(progress, tasks), [progress, tasks]);
+
+  async function requestCoaching() {
+    if (!auth?.token) {
+      setError("Your session is missing. Please sign in again.");
+      return;
+    }
+
+    setLoading(true);
+    setError("");
+
+    try {
+      const response = await apiRequest("/api/ai-coach", { token: auth.token });
+      const hasAllFields = responseSections.every(
+        ({ field }) => typeof response?.[field] === "string" && response[field].trim(),
+      );
+
+      if (!hasAllFields) {
+        throw new Error("The backend returned an incomplete coaching response. Please try again.");
+      }
+
+      setCoaching(response);
+    } catch (requestError) {
+      if (requestError.status === 401) {
+        logout();
+        return;
+      }
+
+      setError(requestError.message || "Could not load coaching right now. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  const today = getTodayInAppTimezone();
+  const tasksToday = tasks.filter((task) => task.date === today);
 
   return (
     <section className="coach-page">
@@ -53,8 +71,14 @@ function AICoachPage() {
           <p className="eyebrow">A MOMENT TO REFLECT</p>
           <h2>A little perspective can help you move forward.</h2>
           <p>The coach uses your task progress and recent task history to prepare focused feedback.</p>
-          <button className="coach-preview-button" onClick={() => setShowSample((visible) => !visible)} type="button">
-            <WandSparkles size={15} /> {showSample ? "Hide sample" : "Show sample coaching"}
+          <button
+            className="coach-preview-button"
+            disabled={loading}
+            onClick={requestCoaching}
+            type="button"
+          >
+            {loading ? <LoaderCircle className="coach-spinner" size={15} /> : <WandSparkles size={15} />}
+            {loading ? "Preparing your coaching…" : coaching ? "Refresh coaching" : "Get coaching"}
           </button>
         </div>
         <div className="coach-orbit" aria-hidden="true">
@@ -68,30 +92,40 @@ function AICoachPage() {
       </section>
 
       <div className="coach-context-strip">
-        <span><strong>{progress.tasksToday}</strong> tasks today</span>
+        <span><strong>{tasksToday.length}</strong> tasks today</span>
         <span><strong>{progress.completedTasks}</strong> completed overall</span>
         <span><strong>{Math.round(progress.completionRate)}%</strong> completion rate</span>
       </div>
 
       <div className="coach-response-heading">
         <div><p className="eyebrow">COACHING NOTES</p><h2>Your guidance</h2></div>
-        {showSample && <span className="sample-badge">SAMPLE</span>}
+        {coaching && <span className="sample-badge">AI COACH</span>}
       </div>
 
-      {showSample ? (
-        <div className="coach-response-grid">
+      {error && (
+        <div className="coach-error-state" role="alert">
+          <strong>We couldn’t prepare your coaching.</strong>
+          <p>{error}</p>
+        </div>
+      )}
+
+      {coaching ? (
+        <div className="coach-response-grid" aria-live="polite">
           {responseSections.map(({ field, label, icon: Icon, tone }) => (
             <article className="coach-response-card" key={field}>
               <span className={`coach-response-icon ${tone}`}><Icon size={17} /></span>
               <h3>{label}</h3>
-              <p>{sample[field]}</p>
+              <p>{coaching[field]}</p>
             </article>
           ))}
         </div>
-      ) : (
-        <div className="coach-empty-state">
-          <span><MessageCircle size={18} /></span>
-          <div><strong>Your coaching notes will appear here.</strong><p>Preview the four-part response to see how this page is organized.</p></div>
+      ) : !error && (
+        <div className="coach-empty-state" aria-live="polite">
+          <span>{loading ? <LoaderCircle className="coach-spinner" size={18} /> : <MessageCircle size={18} />}</span>
+          <div>
+            <strong>{loading ? "Your coaching is being prepared." : "Your coaching notes will appear here."}</strong>
+            <p>{loading ? "This can take a few moments while the AI reviews your task history." : "Choose Get coaching when you’re ready to ask the AI Coach."}</p>
+          </div>
         </div>
       )}
     </section>

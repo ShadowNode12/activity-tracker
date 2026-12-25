@@ -10,6 +10,9 @@
 .coach-intro-copy > p:not(.eyebrow) { max-width: 450px; color: #77766e; font-size: 10px; line-height: 1.6; }
 .coach-preview-button { display: inline-flex; align-items: center; gap: 7px; min-height: 34px; margin-top: 15px; padding: 0 12px; border: 0; border-radius: 6px; background: #30322e; color: white; font-size: 10px; font-weight: 600; cursor: pointer; }
 .coach-preview-button:hover { background: #494b43; }
+.coach-preview-button:disabled { opacity: .7; cursor: wait; }
+.coach-spinner { animation: coach-spin .9s linear infinite; }
+@keyframes coach-spin { to { transform: rotate(360deg); } }
 .coach-orbit { position: relative; width: 200px; height: 200px; flex: 0 0 200px; display: grid; place-items: center; margin-right: 25px; }
 .orbit-ring { position: absolute; display: block; border: 1px solid #d7d0c1; border-radius: 50%; }
 .orbit-ring-one { width: 164px; height: 164px; }
@@ -39,6 +42,9 @@
 .coach-empty-state > span { width: 34px; height: 34px; flex: 0 0 34px; display: grid; place-items: center; border-radius: 50%; background: #f2f0e9; color: #78866f; }
 .coach-empty-state strong { color: #55564f; font-size: 10px; }
 .coach-empty-state p { margin-top: 4px; color: #939188; font-size: 9px; }
+.coach-error-state { padding: 15px 17px; border: 1px solid #e7c9bd; border-radius: 9px; background: #fbf2ee; color: #805643; }
+.coach-error-state strong { font-size: 11px; }
+.coach-error-state p { margin-top: 5px; color: #8d6654; font-size: 10px; line-height: 1.5; }
 
 @media (max-width: 720px) {
   .coach-page { padding-top: 23px; }

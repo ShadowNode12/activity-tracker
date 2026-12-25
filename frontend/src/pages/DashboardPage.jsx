@@ -1,18 +1,57 @@
-import { ChevronRight } from "lucide-react";
+import { useEffect, useState } from "react";
+import { BookOpenText, ChevronRight, LoaderCircle } from "lucide-react";
 import { Link } from "react-router-dom";
+import { apiRequest } from "../api/apiRequest";
 import TaskList from "../components/TaskList";
+import useAuth from "../context/useAuth";
 import useTasks from "../context/useTasks";
 import useProgress from "../context/useProgress";
 import { getTodayInAppTimezone } from "../utils/taskDates";
 import { calculateTaskProgress } from "../utils/taskProgress";
 
 function DashboardPage() {
+  const { auth, logout } = useAuth();
   const { tasks, updateTask } = useTasks();
   const { progress: serverProgress, isLoading: isProgressLoading, error: progressError } = useProgress();
+  const [dailyQuote, setDailyQuote] = useState(null);
+  const [isQuoteLoading, setIsQuoteLoading] = useState(true);
+  const [quoteError, setQuoteError] = useState(false);
   const progress = serverProgress ?? calculateTaskProgress(tasks);
   const todayTasks = tasks
     .filter((task) => task.date === getTodayInAppTimezone())
     .slice(0, 4);
+
+  useEffect(() => {
+    let isCurrent = true;
+
+    async function loadDailyQuote() {
+      if (!auth?.token) {
+        setIsQuoteLoading(false);
+        setQuoteError(true);
+        return;
+      }
+
+      try {
+        const response = await apiRequest("/api/daily-quote", { token: auth.token });
+        if (isCurrent) {
+          setDailyQuote(response?.quote ?? null);
+          setQuoteError(!response?.quote?.quote);
+        }
+      } catch (requestError) {
+        if (!isCurrent) return;
+        if (requestError.status === 401) {
+          logout();
+          return;
+        }
+        setQuoteError(true);
+      } finally {
+        if (isCurrent) setIsQuoteLoading(false);
+      }
+    }
+
+    loadDailyQuote();
+    return () => { isCurrent = false; };
+  }, [auth?.token, logout]);
 
   function toggleTask(task) {
     updateTask(task.id, {
@@ -54,6 +93,25 @@ function DashboardPage() {
           <p className="eyebrow">CURRENT STREAK</p>
           <strong>{progress.currentStreak}<small> days</small></strong>
           <span>keep it going</span>
+        </div>
+      </section>
+
+      <section className="daily-quote-card" aria-label="Daily quote" aria-live="polite">
+        <span className="daily-quote-icon" aria-hidden="true"><BookOpenText size={19} /></span>
+        <div className="daily-quote-content">
+          <p className="eyebrow">QUOTE OF THE DAY</p>
+          {isQuoteLoading ? (
+            <p className="daily-quote-loading"><LoaderCircle className="quote-spinner" size={14} /> Finding a little inspiration…</p>
+          ) : dailyQuote?.quote ? (
+            <>
+              <blockquote>“{dailyQuote.quote}”</blockquote>
+              {dailyQuote.author && <p className="daily-quote-author">— {dailyQuote.author}</p>}
+            </>
+          ) : (
+            <p className="daily-quote-fallback">
+              {quoteError ? "Today's quote is unavailable right now. Please try again later." : "A little progress each day adds up."}
+            </p>
+          )}
         </div>
       </section>
 
