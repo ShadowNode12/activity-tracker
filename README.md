@@ -82,7 +82,7 @@ The project focuses on practical full-stack development, secure backend architec
 - Mocked AI dependencies to test failure scenarios without making real Gemini API calls.
 - Integration tests for database-backed quota behavior and transaction rollback.
 
-### Frontend — UI Complete; Integration Pending
+### Frontend — Integrated
 
 The React frontend uses a warm, minimal dashboard theme and React Router for client-side navigation.
 
@@ -91,36 +91,36 @@ The React frontend uses a warm, minimal dashboard theme and React Router for cli
 - Responsive application shell with a sidebar on larger screens and bottom navigation on phones, plus phone safe-area support and readable touch targets.
 - Fluidly scaled sidebar branding and focus timer with pause, resume, and reset controls.
 - Dashboard with task counts, completion rate, streak, and today's tasks.
-- My Tasks page with local create, edit, complete, delete, search, and pagination controls.
+- My Tasks page with backend-backed create, edit, complete, delete, search, pagination, and newest-first ordering.
 - Calendar page with month navigation, task counts per date, and a selected-day task list.
-- Analytics page with progress metrics and 7-day / 14-day charts derived from local task data.
-- AI Coach page with a sample preview shaped like the backend response fields: `summary`, `feedback`, `suggestion`, and `motivation`.
+- Analytics page with backend progress metrics, a 7-day completion chart, and a month-to-date activity line chart.
+- AI Coach page connected to the backend, showing summary, feedback, suggestion, and motivation.
 - Settings page for local timer and page-size preferences, plus the current theme display.
 - Login and signup screens with client-side form validation and password visibility controls.
 - Task UI fields match the backend contract: `id`, `date`, `taskDescription`, and `completed`.
 - Task dates are limited to today or earlier, and descriptions are limited to 500 characters to match backend validation.
 
-#### Frontend Data Status
+#### Frontend Integration
 
-- The frontend is not connected to the Spring Boot API. Task data is shared in-memory demo state and resets on refresh; settings are stored on the device.
-- Login and signup currently validate form input only. They do not create accounts, authenticate users, or store/use JWTs.
-- AI Coach content is a local sample. It does not call Gemini or the backend coaching endpoint.
-- The UI does not yet consume the backend progress or daily quote endpoints.
+- Task, progress, daily quote, and AI Coach data load from protected backend endpoints. Settings preferences remain stored on the device.
+- Login and signup use the Spring Boot authentication endpoints. The frontend stores the JWT and sends it as a bearer token for protected API requests.
+- During development, Vite proxies `/api` requests to `http://localhost:8080`, avoiding browser-origin mismatch between `localhost` and `127.0.0.1`.
+- The daily quote appears on the Dashboard, and AI Coach requests are sent only when the user clicks Get coaching.
 - The backend does not currently store task categories, tags, priorities, or future due dates, so the frontend does not depend on those fields.
 
 #### Integration Notes
 
-- Backend CORS currently allows `http://localhost:5173`; using `http://127.0.0.1:5173` for the frontend may be blocked by the browser until the allowed origin is addressed.
+- The Vite development proxy removes the browser Origin header on proxied API calls; production origins must be configured explicitly.
 - Signup returns a user profile but no JWT. The frontend should sign the user in after signup, or the backend contract would need a deliberate change.
-- Protected task, progress, daily quote, and AI Coach requests will need the login JWT in the `Authorization: Bearer <token>` header.
+- Protected task, progress, daily quote, and AI Coach requests include the login JWT in the `Authorization: Bearer <token>` header.
 
-#### Remaining Frontend / Integration Work
+#### Remaining Work
 
-- Connect login/signup to `/api/auth/login` and `/api/auth/signup`, and add JWT storage, session handling, and protected-route behavior.
-- Replace local task state with `/api/tasks`; map the backend's paginated response and add loading, validation, and error states.
-- Connect dashboard and analytics to `/api/progress`, and AI Coach to `/api/ai-coach`.
-- Decide whether the frontend should display `/api/daily-quote` and whether settings remain device-local.
-- Add end-to-end frontend/backend integration coverage and resolve any contract issues found during integration.
+- Consider moving JWT storage from `localStorage` to an `HttpOnly` cookie with CSRF protection for stronger browser-side token protection.
+- Add authenticated end-to-end tests for login, task CRUD, daily quote, progress, and AI Coach.
+- Configure deployment-specific API and CORS origins before hosting the frontend and backend.
+
+
 
 ---
 
@@ -425,16 +425,16 @@ These results describe the previous backend verification checkpoint; they do not
 
 The backend implementation includes authentication, task management, progress analytics, daily quotes, AI coaching, AI quota enforcement, and automated testing.
 
-The frontend UI is implemented across Dashboard, My Tasks, Calendar, Analytics, AI Coach, Settings, Login, and Signup routes. The frontend and backend are not yet integrated: task data is in memory, authentication forms are client-side only, and AI Coach uses sample content. The repository is ready to begin integration, but it is not yet one fully working connected application.
+The frontend includes Dashboard, My Tasks, Calendar, Analytics, AI Coach, Settings, Login, and Signup routes. Authentication, task data, progress, daily quotes, and AI coaching are connected to the backend. Settings preferences remain device-local.
 
 ### Upcoming Milestones
 
-- Integrate the React frontend with Spring Boot REST APIs and JWT authentication.
-- Replace local task data with backend task and progress responses and add loading, validation, and API error states.
-- Connect AI Coach and decide whether to surface the daily quote in the UI.
-- Confirm the Settings behavior and keep preferences device-local unless a backend settings feature is added later.
+- Improve browser token protection with an HttpOnly cookie and CSRF strategy.
+- Add end-to-end integration coverage for authenticated workflows.
+- Configure production API origins and deploy the application.
+- Keep settings preferences device-local unless a backend settings feature is added later.
 - Add Swagger / OpenAPI documentation.
-- Perform end-to-end frontend/backend integration testing.
+
 - Deploy the application.
 
 ---
