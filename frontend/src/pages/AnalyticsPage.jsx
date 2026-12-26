@@ -144,8 +144,15 @@ function AnalyticsPage() {
                     </circle>
                   </>
                 )}
-                {(index === 0 || (index + 1) % 5 === 0 || index === chartActivity.length - 1) && (
-                  <text className="activity-chart-date" x={day.x} y="169" textAnchor="middle">{day.shortDate}</text>
+                {(index === 0
+                  || ((index + 1) % 5 === 0 && chartActivity.length - 1 - index > 1)
+                  || index === chartActivity.length - 1) && (
+                  <text
+                    className="activity-chart-date"
+                    x={day.x}
+                    y="169"
+                    textAnchor={index === 0 ? "start" : index === chartActivity.length - 1 ? "end" : "middle"}
+                  >{day.shortDate}</text>
                 )}
               </g>
             ))}
