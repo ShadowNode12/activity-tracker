@@ -258,7 +258,6 @@ function TasksPage() {
             className="delete-task-dialog"
             role="dialog"
           >
-            <span className="delete-dialog-icon"><X size={18} /></span>
             <p className="eyebrow">DELETE TASK</p>
             <h2 id="delete-task-title">Remove this task?</h2>
             <p id="delete-task-description">“{taskToDelete.taskDescription}” will be permanently removed from your task list.</p>
