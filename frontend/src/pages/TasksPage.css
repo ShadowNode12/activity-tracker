@@ -42,6 +42,9 @@
 .task-row:last-child { border-bottom: 0; }
 .task-completion-toggle { width: 19px; height: 19px; flex: 0 0 19px; display: grid; place-items: center; padding: 0; border: 1px solid #d9d7cf; border-radius: 50%; background: #fff; color: white; cursor: pointer; }
 .task-completion-toggle:hover { border-color: #819477; }
+.task-completion-toggle:disabled { border-color: #d9d7cf; background: #f3f1ec; cursor: not-allowed; opacity: .72; }
+.task-locked-label { color: #89877f; font-size: 10px; white-space: nowrap; }
+.task-row.is-locked .task-row-copy p { color: #77766f; }
 .task-row.is-complete .task-completion-toggle { border-color: #819477; background: #819477; }
 .task-row-copy { flex: 1; min-width: 0; }
 .task-row-copy p { overflow-wrap: anywhere; color: #41423c; font-size: 11px; line-height: 1.45; }
