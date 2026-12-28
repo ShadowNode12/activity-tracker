@@ -62,6 +62,16 @@
 .task-pagination > div { display: flex; gap: 6px; }
 .task-pagination button { display: inline-flex; align-items: center; gap: 4px; padding: 6px 8px; border: 1px solid #e7e4dc; border-radius: 5px; background: white; color: #5d5e57; font-size: 9px; cursor: pointer; }
 .task-pagination button:disabled { color: #b1afa8; background: #f9f8f5; cursor: not-allowed; }
+.delete-dialog-backdrop { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 20px; background: #1f211dcc; backdrop-filter: blur(2px); }
+.delete-task-dialog { width: min(100%, 430px); padding: 25px; border: 1px solid #e8e3d9; border-radius: 13px; background: #fffdfa; box-shadow: 0 22px 70px #1718133d; }
+.delete-dialog-icon { width: 38px; height: 38px; display: grid; place-items: center; margin-bottom: 14px; border-radius: 10px; background: #f8eeeb; color: #a15c4d; }
+.delete-task-dialog > .eyebrow { margin-bottom: 5px; }
+.delete-task-dialog h2 { color: #30312c; font: 700 20px 'Manrope', sans-serif; }
+.delete-task-dialog > p:last-of-type { margin-top: 9px; color: #737168; font-size: 13px; line-height: 1.55; overflow-wrap: anywhere; }
+.delete-dialog-actions { display: flex; justify-content: flex-end; gap: 9px; margin-top: 22px; }
+.delete-dialog-actions button { min-height: 39px; padding: 0 14px; border: 1px solid #e5e1d8; border-radius: 7px; background: #fff; color: #55564f; font-size: 12px; font-weight: 600; cursor: pointer; }
+.delete-dialog-actions .confirm-delete-button { border-color: #a85545; background: #a85545; color: white; }
+.delete-dialog-actions button:disabled { opacity: .65; cursor: wait; }
 
 @media (max-width: 600px) {
   .tasks-page { padding-top: 23px; }

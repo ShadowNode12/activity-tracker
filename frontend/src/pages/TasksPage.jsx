@@ -25,6 +25,8 @@ function TasksPage() {
   const [form, setForm] = useState(() => emptyForm(searchParams.get("date")));
   const [formError, setFormError] = useState("");
   const [isSaving, setIsSaving] = useState(false);
+  const [taskToDelete, setTaskToDelete] = useState(null);
+  const [isDeleting, setIsDeleting] = useState(false);
   const [isFormOpen, setIsFormOpen] = useState(searchParams.get("new") === "1");
   const today = getTodayInAppTimezone();
 
@@ -127,10 +129,16 @@ function TasksPage() {
     });
   }
 
-  async function removeTask(task) {
-    if (window.confirm("Delete “" + task.taskDescription + "”?")) {
-      await deleteTask(task.id);
-    }
+  function removeTask(task) {
+    setTaskToDelete(task);
+  }
+
+  async function confirmDelete() {
+    if (!taskToDelete) return;
+    setIsDeleting(true);
+    const deleted = await deleteTask(taskToDelete.id);
+    setIsDeleting(false);
+    if (deleted) setTaskToDelete(null);
   }
 
 
@@ -241,6 +249,28 @@ function TasksPage() {
           </div>
         </div>
       </div>
+      {taskToDelete && (
+        <div className="delete-dialog-backdrop">
+          <section
+            aria-describedby="delete-task-description"
+            aria-labelledby="delete-task-title"
+            aria-modal="true"
+            className="delete-task-dialog"
+            role="dialog"
+          >
+            <span className="delete-dialog-icon"><X size={18} /></span>
+            <p className="eyebrow">DELETE TASK</p>
+            <h2 id="delete-task-title">Remove this task?</h2>
+            <p id="delete-task-description">“{taskToDelete.taskDescription}” will be permanently removed from your task list.</p>
+            <div className="delete-dialog-actions">
+              <button className="cancel-button" disabled={isDeleting} onClick={() => setTaskToDelete(null)} type="button">Keep task</button>
+              <button className="confirm-delete-button" disabled={isDeleting} onClick={confirmDelete} type="button">
+                {isDeleting ? "Deleting…" : "Delete task"}
+              </button>
+            </div>
+          </section>
+        </div>
+      )}
     </section>
   );
 }
