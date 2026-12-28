@@ -117,8 +117,8 @@ The React frontend uses a warm, minimal dashboard theme and React Router for cli
 #### Remaining Work
 
 - Consider moving JWT storage from `localStorage` to an `HttpOnly` cookie with CSRF protection for stronger browser-side token protection.
-- Add authenticated end-to-end tests for login, task CRUD, daily quote, progress, and AI Coach.
-- Configure deployment-specific API and CORS origins before hosting the frontend and backend.
+- Add an automated authenticated end-to-end test suite for login, protected routes, task workflows, daily quote, progress, and AI Coach. The current browser walkthrough is a manual smoke check, not an automated test.
+- Configure deployment-specific API and CORS origins, production secrets, and hosting before release.
 
 
 
@@ -419,6 +419,20 @@ The backend was previously verified with:
 
 These results describe the previous backend verification checkpoint; they do not represent a newly executed test run.
 
+## 🔎 Manual Integration Check
+
+The integrated application was manually checked in the browser after the backend and frontend were running:
+
+- Signed in successfully and confirmed the account name appeared in the app.
+- Opened the Dashboard and confirmed the daily quote loaded.
+- Opened My Tasks and confirmed past tasks were locked against completion changes. Opened the delete confirmation and chose **Keep task**, leaving the task list unchanged.
+- Opened Calendar and Analytics and confirmed task dates and activity charts rendered.
+- Requested AI coaching and confirmed the response displayed its summary, feedback, suggestion, and motivation. The response took about 16 seconds in this check.
+- Signed out and confirmed that opening `/tasks` redirected to `/login`.
+- No project files or user tasks were changed during this browser walkthrough.
+
+This is a manual smoke check. It confirms the observed local flows but does not replace automated end-to-end coverage or production deployment verification.
+
 ---
 
 ## 📌 Project Status and Roadmap
@@ -430,12 +444,10 @@ The frontend includes Dashboard, My Tasks, Calendar, Analytics, AI Coach, Settin
 ### Upcoming Milestones
 
 - Improve browser token protection with an HttpOnly cookie and CSRF strategy.
-- Add end-to-end integration coverage for authenticated workflows.
-- Configure production API origins and deploy the application.
+- Automate the authenticated browser workflows currently covered by a manual smoke check.
+- Configure production API origins and secrets, deploy the application, and verify the hosted flows.
 - Keep settings preferences device-local unless a backend settings feature is added later.
 - Add Swagger / OpenAPI documentation.
-
-- Deploy the application.
 
 ---
 
