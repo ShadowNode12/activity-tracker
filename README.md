@@ -419,6 +419,15 @@ The backend was previously verified with:
 
 These results describe the previous backend verification checkpoint; they do not represent a newly executed test run.
 
+## 🧩 Frontend Verification
+
+The latest local frontend checks completed successfully:
+
+- `npm run lint`
+- `npm run build`
+
+The browser workflows listed below have been manually smoke checked. An automated browser end-to-end suite is not configured yet.
+
 ## 🔎 Manual Integration Check
 
 The integrated application was manually checked in the browser after the backend and frontend were running:
